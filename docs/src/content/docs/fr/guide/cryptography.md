@@ -52,7 +52,7 @@ Comment votre backend sait-il qu'il peut faire confiance à l'émetteur qui a si
 - **Apple App Attest Root CA :** le certificat racine de plus haut niveau d'Apple pour App Attest.
 - **Google Hardware Attestation Root CAs :** les certificats racines publiés par Google pour l'attestation de clé Android (ainsi que les clés de signature et de chiffrement de Google pour Play Integrity).
 
-Ces certificats racines sont **épinglés (intégrés en dur) dans `@chillcrab/app-check`**. Votre backend ne fait jamais confiance à un certificat racine envoyé par le client : si un client inclut une racine dans sa chaîne, la bibliothèque l'écarte et vérifie uniquement la chaîne par rapport aux racines Apple ou Google épinglées.
+Ces certificats racines sont **épinglés (intégrés en dur) dans `@heavenapp/app-check`**. Votre backend ne fait jamais confiance à un certificat racine envoyé par le client : si un client inclut une racine dans sa chaîne, la bibliothèque l'écarte et vérifie uniquement la chaîne par rapport aux racines Apple ou Google épinglées.
 
 ```mermaid
 flowchart TB
@@ -110,4 +110,4 @@ sequenceDiagram
     Server->>Server: 8. Vérifier le jeton et la signature avec la clé publique<br/>(aucun accès BDD, aucun appel à Apple/Google)
 ```
 
-Envie de découvrir le même processus sous la forme d'une histoire visuelle rapide, sans termes cryptographiques ? Lisez [Une histoire concrète](/app-check-lib/fr/guide/story/).
+Envie de découvrir le même processus sous la forme d'une histoire visuelle rapide, sans termes cryptographiques ? Lisez [Une histoire concrète](/app-check/fr/guide/story/).

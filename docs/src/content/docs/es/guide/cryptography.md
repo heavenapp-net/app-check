@@ -52,7 +52,7 @@ Como la firma cubre tanto la clave pública como las afirmaciones, nadie puede m
 - **Apple App Attest Root CA:** el certificado raíz de nivel superior de Apple para App Attest.
 - **Google Hardware Attestation Root CAs:** los certificados raíz publicados por Google para Android Key Attestation (y las claves de firma y cifrado de Google para Play Integrity).
 
-Estos certificados raíz están **fijados (integrados) dentro de `@chillcrab/app-check`**. Tu backend nunca confía en un certificado raíz enviado por el cliente: si un cliente incluye una raíz en su cadena, la biblioteca la descarta y comprueba únicamente contra las raíces fijadas de Apple o Google.
+Estos certificados raíz están **fijados (integrados) dentro de `@heavenapp/app-check`**. Tu backend nunca confía en un certificado raíz enviado por el cliente: si un cliente incluye una raíz en su cadena, la biblioteca la descarta y comprueba únicamente contra las raíces fijadas de Apple o Google.
 
 ```mermaid
 flowchart TB
@@ -110,4 +110,4 @@ sequenceDiagram
     Server->>Server: 8. Verificar token y comprobar firma con clave pública<br/>(sin consulta a BD ni llamada a Apple/Google)
 ```
 
-¿Quieres ver el mismo proceso como una historia visual rápida, sin términos criptográficos? Lee [Una historia del mundo real](/app-check-lib/es/guide/story/).
+¿Quieres ver el mismo proceso como una historia visual rápida, sin términos criptográficos? Lee [Una historia del mundo real](/app-check/es/guide/story/).

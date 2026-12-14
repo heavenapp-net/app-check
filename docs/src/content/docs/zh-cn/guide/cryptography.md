@@ -52,7 +52,7 @@ flowchart LR
 - **Apple App Attest Root CA：** Apple 用于 App Attest 的顶级根证书。
 - **Google Hardware Attestation Root CAs：** Google 公布的 Android 密钥认证根证书（以及 Google 用于 Play Integrity 的签名与加密密钥）。
 
-这些根证书已**固定（硬编码）在 `@chillcrab/app-check` 内部**。你的后端永远不会信任客户端传来的根证书——即便客户端在证书链中附带了自定义根证书，本库也会直接丢弃，仅对照内置的 Apple 或 Google 根证书进行校验。
+这些根证书已**固定（硬编码）在 `@heavenapp/app-check` 内部**。你的后端永远不会信任客户端传来的根证书——即便客户端在证书链中附带了自定义根证书，本库也会直接丢弃，仅对照内置的 Apple 或 Google 根证书进行校验。
 
 ```mermaid
 flowchart TB
@@ -110,4 +110,4 @@ sequenceDiagram
     Server->>Server: 8. 校验令牌并用公钥验证签名<br/>（无需查库，无需调用 Apple/Google）
 ```
 
-想抛开密码学术语，通过一组直观的图解故事快速理解同一套流程？请阅读[现实世界的小故事](/app-check-lib/zh-cn/guide/story/)。
+想抛开密码学术语，通过一组直观的图解故事快速理解同一套流程？请阅读[现实世界的小故事](/app-check/zh-cn/guide/story/)。

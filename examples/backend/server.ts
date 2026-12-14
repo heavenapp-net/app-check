@@ -3,7 +3,7 @@
 // settings below in the environment or in examples/backend/.env (see .env.example).
 
 import { readFileSync } from 'node:fs';
-import { MemoryStore, createAppCheck, type AndroidConfig, type IosConfig, type PlayIntegrityConfig } from '@chillcrab/app-check';
+import { MemoryStore, createAppCheck, type AndroidConfig, type IosConfig, type PlayIntegrityConfig } from '@heavenapp/app-check';
 import { createAppServer } from './app.ts';
 
 const env = process.env;

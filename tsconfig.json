@@ -14,7 +14,7 @@
     "allowImportingTsExtensions": true,
     "resolveJsonModule": true,
     "paths": {
-      "@chillcrab/app-check": ["./src/index.ts"]
+      "@heavenapp/app-check": ["./src/index.ts"]
     }
   },
   "include": ["src", "test", "examples", "tsdown.config.ts", "vitest.config.ts"],

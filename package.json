@@ -1,15 +1,15 @@
 {
-  "name": "@chillcrab/app-check",
+  "name": "@heavenapp/app-check",
   "version": "0.2.0",
   "description": "Apple App Attest and Android Play Integrity (or hardware key attestation) for Node.js backends, in TypeScript. Attest once, then verify short-lived, device-bound tokens statelessly at any scale.",
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/ChillCrabLtd/app-check-lib.git"
+    "url": "git+https://github.com/heavenapp-net/app-check.git"
   },
-  "homepage": "https://github.com/ChillCrabLtd/app-check-lib#readme",
+  "homepage": "https://github.com/heavenapp-net/app-check#readme",
   "bugs": {
-    "url": "https://github.com/ChillCrabLtd/app-check-lib/issues"
+    "url": "https://github.com/heavenapp-net/app-check/issues"
   },
   "type": "module",
   "sideEffects": false,

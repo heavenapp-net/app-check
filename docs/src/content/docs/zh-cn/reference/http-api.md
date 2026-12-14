@@ -5,13 +5,13 @@ description: "交换路由、令牌响应与请求证明签名的传输格式说
 
 本页说明参考客户端发送的完整协议内容，方便你使用其他语言或框架（如 Flutter、React Native、Kotlin Multiplatform 等）自行实现客户端。生成硬件密钥以及调用 App Attest 或 Play Integrity 等设备侧操作必须在原生层完成，其余部分均为标准的 HTTPS 与 JSON 交互。
 
-仓库中的参考客户端就是本页协议的可执行参考实现：[Swift](https://github.com/ChillCrabLtd/app-check-lib/blob/main/examples/ios/AppCheckClient.swift)、[Kotlin](https://github.com/ChillCrabLtd/app-check-lib/blob/main/examples/android/AppCheckClient.kt)。
+仓库中的参考客户端就是本页协议的可执行参考实现：[Swift](https://github.com/heavenapp-net/app-check/blob/main/examples/ios/AppCheckClient.swift)、[Kotlin](https://github.com/heavenapp-net/app-check/blob/main/examples/android/AppCheckClient.kt)。
 
 ## 通用约定
 
 - 所有交换路由均为 `POST <base>/<route>`，请求体为 JSON 对象，其中 `<base>` 为后端挂载路径（例如 `https://api.example.com/app-check`）。
 - 所有二进制值均采用 **base64** 编码（标准或 URL-safe 均可，填充符 `=` 可选）。
-- 成功响应状态码为 `200`，响应体为 JSON。失败响应状态码为 4xx 或 5xx，响应体格式为 `{ "error": { "code": "…", "message": "…" } }`，详见[错误码参考](/app-check-lib/zh-cn/reference/errors/)。
+- 成功响应状态码为 `200`，响应体为 JSON。失败响应状态码为 4xx 或 5xx，响应体格式为 `{ "error": { "code": "…", "message": "…" } }`，详见[错误码参考](/app-check/zh-cn/reference/errors/)。
 - 质询字符串是**不透明值**：请原样使用收到的字符串。凡是要求“对质询签名”的地方，均指对其 UTF-8 字节签名。
 
 ## 令牌响应
@@ -140,7 +140,7 @@ app-check-proof:v1
 - **iOS：** `base64(generateAssertion(keyId, clientDataHash: SHA256(message)))`。
 - **Android：** 使用设备密钥计算 `base64(ECDSA-SHA256(message as UTF-8))`（DER 或原始 `r ‖ s` 格式均可）。
 
-本库导出了 `createProofMessage` 与 `proofAuthorizationDigest`，并且 [`test/proof.test.ts`](https://github.com/ChillCrabLtd/app-check-lib/blob/main/test/proof.test.ts) 中包含测试向量（参考客户端注释中也附带了同一测试向量），可供你逐字节校验自己的实现。
+本库导出了 `createProofMessage` 与 `proofAuthorizationDigest`，并且 [`test/proof.test.ts`](https://github.com/heavenapp-net/app-check/blob/main/test/proof.test.ts) 中包含测试向量（参考客户端注释中也附带了同一测试向量），可供你逐字节校验自己的实现。
 
 ## 客户端实现检查清单
 

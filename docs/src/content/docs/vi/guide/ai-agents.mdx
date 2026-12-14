@@ -1,6 +1,6 @@
 ---
 title: "Skill cho AI agent"
-description: "Cài đặt agent skill của repository để các AI coding agent tích hợp @chillcrab/app-check chính xác mà không phải đoán API."
+description: "Cài đặt agent skill của repository để các AI coding agent tích hợp @heavenapp/app-check chính xác mà không phải đoán API."
 ---
 
 import { Tabs, TabItem } from '@astrojs/starlight/components';
@@ -18,7 +18,7 @@ Khi bạn yêu cầu agent những việc như *"bảo vệ API của chúng ta 
 5. **Gỡ lỗi dựa trên nguyên nhân thay vì nới lỏng kiểm tra:** agent đọc `event.reason`, ánh xạ mã lỗi sang cách sửa tương ứng và kiểm thử nhanh bằng debug token.
 
 ```text
-skills/chillcrab-app-check/
+skills/heavenapp-app-check/
 ├── SKILL.md                      quy trình làm việc và các quy tắc
 └── references/
     ├── backend.md                cấu hình, store (Redis, SQL), Express, Hono, Fastify, Workers
@@ -33,35 +33,35 @@ Skill nằm trong GitHub repository chứ không đóng gói trong npm package, 
 <Tabs>
   <TabItem label="Claude Code (theo dự án)">
     ```bash
-    git clone --depth 1 https://github.com/ChillCrabLtd/app-check-lib.git /tmp/app-check-lib
+    git clone --depth 1 https://github.com/heavenapp-net/app-check.git /tmp/app-check
     mkdir -p .claude/skills
-    cp -R /tmp/app-check-lib/skills/chillcrab-app-check .claude/skills/
-    rm -rf /tmp/app-check-lib
+    cp -R /tmp/app-check/skills/heavenapp-app-check .claude/skills/
+    rm -rf /tmp/app-check
     ```
   </TabItem>
   <TabItem label="Claude Code (mọi dự án)">
     ```bash
-    git clone --depth 1 https://github.com/ChillCrabLtd/app-check-lib.git /tmp/app-check-lib
+    git clone --depth 1 https://github.com/heavenapp-net/app-check.git /tmp/app-check
     mkdir -p ~/.claude/skills
-    cp -R /tmp/app-check-lib/skills/chillcrab-app-check ~/.claude/skills/
-    rm -rf /tmp/app-check-lib
+    cp -R /tmp/app-check/skills/heavenapp-app-check ~/.claude/skills/
+    rm -rf /tmp/app-check
     ```
   </TabItem>
 </Tabs>
 
 Lệnh trên lấy bản skill từ nhánh `main`, viết cho phiên bản mới nhất. Để khớp với phiên bản thư viện cũ hơn, hãy thêm `--branch v<version>` vào `git clone` (ví dụ `--branch v1.2.0`).
 
-Hãy commit thư mục `.claude/skills/chillcrab-app-check` để mọi thành viên trong nhóm và các CI agent đều có sẵn. Tải lại skill sau khi bạn nâng cấp thư viện.
+Hãy commit thư mục `.claude/skills/heavenapp-app-check` để mọi thành viên trong nhóm và các CI agent đều có sẵn. Tải lại skill sau khi bạn nâng cấp thư viện.
 
-Bản thân skill sẽ đọc API trực tiếp từ gói đã cài (`node_modules/@chillcrab/app-check/dist/index.d.mts` và `examples/`), nên thư viện phải được cài đặt trong dự án trước.
+Bản thân skill sẽ đọc API trực tiếp từ gói đã cài (`node_modules/@heavenapp/app-check/dist/index.d.mts` và `examples/`), nên thư viện phải được cài đặt trong dự án trước.
 
 ### Các agent khác
 
-Những agent không tự nạp thư mục skill vẫn đọc file hướng dẫn của dự án. Hãy sao chép thư mục `chillcrab-app-check` vào bất kỳ đâu trong repository (ví dụ `docs/agents/`) và thêm một dòng vào `AGENTS.md` (hoặc file tương đương của agent đó):
+Những agent không tự nạp thư mục skill vẫn đọc file hướng dẫn của dự án. Hãy sao chép thư mục `heavenapp-app-check` vào bất kỳ đâu trong repository (ví dụ `docs/agents/`) và thêm một dòng vào `AGENTS.md` (hoặc file tương đương của agent đó):
 
 ```markdown
-- Before working on app attestation (@chillcrab/app-check, App Attest, Play Integrity, X-App-Check),
-  read docs/agents/chillcrab-app-check/SKILL.md and follow it.
+- Before working on app attestation (@heavenapp/app-check, App Attest, Play Integrity, X-App-Check),
+  read docs/agents/heavenapp-app-check/SKILL.md and follow it.
 ```
 
 ## Cách sử dụng
@@ -74,11 +74,11 @@ Cứ đặt yêu cầu theo cách diễn đạt tự nhiên của bạn; skill s
 - "Các request bị lỗi `proof_invalid` khi đi qua Cloudflare, tại sao vậy?"
 - "Ứng dụng Android của chúng ta còn phát hành trên Huawei AppGallery. Nên dùng cơ chế chứng thực nào?"
 
-Hãy rà soát mọi thay đổi của agent giống như bất kỳ thay đổi mã nguồn nào khác, đặc biệt là cấu hình production: [danh sách kiểm tra cho production](/app-check-lib/vi/guide/production/#danh-sách-kiểm-tra-cho-production) áp dụng bất kể ai là người viết mã.
+Hãy rà soát mọi thay đổi của agent giống như bất kỳ thay đổi mã nguồn nào khác, đặc biệt là cấu hình production: [danh sách kiểm tra cho production](/app-check/vi/guide/production/#danh-sách-kiểm-tra-cho-production) áp dụng bất kể ai là người viết mã.
 
 ## Đọc trực tiếp nội dung skill
 
-- [SKILL.md](https://github.com/ChillCrabLtd/app-check-lib/blob/main/skills/chillcrab-app-check/SKILL.md)
-- [references/backend.md](https://github.com/ChillCrabLtd/app-check-lib/blob/main/skills/chillcrab-app-check/references/backend.md)
-- [references/clients.md](https://github.com/ChillCrabLtd/app-check-lib/blob/main/skills/chillcrab-app-check/references/clients.md)
-- [references/troubleshooting.md](https://github.com/ChillCrabLtd/app-check-lib/blob/main/skills/chillcrab-app-check/references/troubleshooting.md)
+- [SKILL.md](https://github.com/heavenapp-net/app-check/blob/main/skills/heavenapp-app-check/SKILL.md)
+- [references/backend.md](https://github.com/heavenapp-net/app-check/blob/main/skills/heavenapp-app-check/references/backend.md)
+- [references/clients.md](https://github.com/heavenapp-net/app-check/blob/main/skills/heavenapp-app-check/references/clients.md)
+- [references/troubleshooting.md](https://github.com/heavenapp-net/app-check/blob/main/skills/heavenapp-app-check/references/troubleshooting.md)

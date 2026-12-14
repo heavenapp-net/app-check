@@ -3,7 +3,7 @@ title: "Ứng dụng Android"
 description: "Chọn giữa Google Play Integrity và Android key attestation, cấu hình máy chủ và tích hợp client Kotlin tham khảo."
 ---
 
-Android chứng thực theo **một** trong hai cách, do máy chủ lựa chọn. Client tham khảo gồm [`AppCheckClient.kt`](https://github.com/ChillCrabLtd/app-check-lib/blob/main/examples/android/AppCheckClient.kt) cùng [`PlayIntegrity.kt`](https://github.com/ChillCrabLtd/app-check-lib/blob/main/examples/android/PlayIntegrity.kt) hỗ trợ cả hai (minSdk 24).
+Android chứng thực theo **một** trong hai cách, do máy chủ lựa chọn. Client tham khảo gồm [`AppCheckClient.kt`](https://github.com/heavenapp-net/app-check/blob/main/examples/android/AppCheckClient.kt) cùng [`PlayIntegrity.kt`](https://github.com/heavenapp-net/app-check/blob/main/examples/android/PlayIntegrity.kt) hỗ trợ cả hai (minSdk 24).
 
 ## 1. Chọn luồng chứng thực
 
@@ -169,7 +169,7 @@ Khi gặp mã 401 có mã lỗi bắt đầu bằng `token_`, hoặc là `proof_
 
 ## Emulator
 
-Emulator không thể vượt qua cả hai luồng. Hãy cấp một [debug token](/app-check-lib/vi/guide/testing/#debug-token) cho các bản build debug:
+Emulator không thể vượt qua cả hai luồng. Hãy cấp một [debug token](/app-check/vi/guide/testing/#debug-token) cho các bản build debug:
 
 ```kotlin
 val debugToken = if (BuildConfig.DEBUG) BuildConfig.APP_CHECK_DEBUG_TOKEN.ifEmpty { null } else null

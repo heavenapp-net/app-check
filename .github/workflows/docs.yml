@@ -1,7 +1,7 @@
 name: Docs
 
 # Builds the documentation site (docs/, Astro Starlight) and publishes it to GitHub Pages:
-# https://chillcrabltd.github.io/app-check-lib/
+# https://heavenapp-net.github.io/app-check/
 # One-time setup: repository Settings → Pages → Build and deployment → Source: GitHub Actions.
 
 on:

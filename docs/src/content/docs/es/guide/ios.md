@@ -3,7 +3,7 @@ title: App de iOS
 description: Activa Apple App Attest e integra el cliente de referencia en Swift en tu app de iOS.
 ---
 
-En iOS, la biblioteca utiliza **App Attest**. El repositorio incluye un cliente de referencia, [`AppCheckClient.swift`](https://github.com/ChillCrabLtd/app-check-lib/blob/main/examples/ios/AppCheckClient.swift): un solo archivo, iOS 15+, sin dependencias fuera del SDK. Cópialo directamente en tu app.
+En iOS, la biblioteca utiliza **App Attest**. El repositorio incluye un cliente de referencia, [`AppCheckClient.swift`](https://github.com/heavenapp-net/app-check/blob/main/examples/ios/AppCheckClient.swift): un solo archivo, iOS 15+, sin dependencias fuera del SDK. Cópialo directamente en tu app.
 
 ## 1. Activar App Attest
 
@@ -78,7 +78,7 @@ flowchart TD
 
 ## Simulador y CI
 
-El simulador no puede usar App Attest. Proporciona a las compilaciones de depuración un [token de depuración](/app-check-lib/es/guide/testing/#tokens-de-depuración):
+El simulador no puede usar App Attest. Proporciona a las compilaciones de depuración un [token de depuración](/app-check/es/guide/testing/#tokens-de-depuración):
 
 ```swift
 #if DEBUG
@@ -105,4 +105,4 @@ Los tokens procedentes de claves de desarrollo son rechazados por servidores sin
 
 ## Despliegue gradual
 
-Apple recomienda introducir App Attest de forma gradual, porque una gran ráfaga de claves nuevas puede verse limitada por cuota temporal. Empieza en [modo de solo registro](/app-check-lib/es/guide/production/#despliegue-en-modo-de-solo-registro): los usuarios obtienen sus claves a lo largo de varios días mientras todavía no se bloquea nada.
+Apple recomienda introducir App Attest de forma gradual, porque una gran ráfaga de claves nuevas puede verse limitada por cuota temporal. Empieza en [modo de solo registro](/app-check/es/guide/production/#despliegue-en-modo-de-solo-registro): los usuarios obtienen sus claves a lo largo de varios días mientras todavía no se bloquea nada.

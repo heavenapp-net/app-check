@@ -1,6 +1,6 @@
 ---
 title: AI 编程助手 Skill
-description: "安装仓库提供的 Agent Skill，让 AI 编程助手准确集成 @chillcrab/app-check，而无需猜测 API。"
+description: "安装仓库提供的 Agent Skill，让 AI 编程助手准确集成 @heavenapp/app-check，而无需猜测 API。"
 ---
 
 import { Tabs, TabItem } from '@astrojs/starlight/components';
@@ -18,7 +18,7 @@ import { Tabs, TabItem } from '@astrojs/starlight/components';
 5. **基于原因排障而非削弱校验：** 通过读取 `event.reason`、对照错误码定位修复方案，并使用调试令牌执行冒烟测试。
 
 ```text
-skills/chillcrab-app-check/
+skills/heavenapp-app-check/
 ├── SKILL.md                      workflow and rules
 └── references/
     ├── backend.md                configuration, stores (Redis, SQL), Express, Hono, Fastify, Workers
@@ -33,35 +33,35 @@ skills/chillcrab-app-check/
 <Tabs>
   <TabItem label="Claude Code（当前项目）">
     ```bash
-    git clone --depth 1 https://github.com/ChillCrabLtd/app-check-lib.git /tmp/app-check-lib
+    git clone --depth 1 https://github.com/heavenapp-net/app-check.git /tmp/app-check
     mkdir -p .claude/skills
-    cp -R /tmp/app-check-lib/skills/chillcrab-app-check .claude/skills/
-    rm -rf /tmp/app-check-lib
+    cp -R /tmp/app-check/skills/heavenapp-app-check .claude/skills/
+    rm -rf /tmp/app-check
     ```
   </TabItem>
   <TabItem label="Claude Code（所有项目）">
     ```bash
-    git clone --depth 1 https://github.com/ChillCrabLtd/app-check-lib.git /tmp/app-check-lib
+    git clone --depth 1 https://github.com/heavenapp-net/app-check.git /tmp/app-check
     mkdir -p ~/.claude/skills
-    cp -R /tmp/app-check-lib/skills/chillcrab-app-check ~/.claude/skills/
-    rm -rf /tmp/app-check-lib
+    cp -R /tmp/app-check/skills/heavenapp-app-check ~/.claude/skills/
+    rm -rf /tmp/app-check
     ```
   </TabItem>
 </Tabs>
 
 上述命令会从 `main` 分支拉取面向最新版本的 Skill。如需匹配旧版本的库，请在 `git clone` 中加上 `--branch v<version>`（例如 `--branch v1.2.0`）。
 
-建议将 `.claude/skills/chillcrab-app-check` 提交到仓库中，让团队成员和 CI 助手都能共享。升级本库后，请重新下载以保持同步。
+建议将 `.claude/skills/heavenapp-app-check` 提交到仓库中，让团队成员和 CI 助手都能共享。升级本库后，请重新下载以保持同步。
 
-由于该 Skill 会直接从已安装的依赖包（`node_modules/@chillcrab/app-check/dist/index.d.mts` 和 `examples/`）读取 API 定义，因此项目中必须先安装本库。
+由于该 Skill 会直接从已安装的依赖包（`node_modules/@heavenapp/app-check/dist/index.d.mts` 和 `examples/`）读取 API 定义，因此项目中必须先安装本库。
 
 ### 其他 AI 助手
 
-即使是不自动加载 Skill 目录的助手，也通常会读取项目级指引文件。你可以将 `chillcrab-app-check` 文件夹复制到仓库任意位置（例如 `docs/agents/`），然后在 `AGENTS.md`（或对应助手的规则文件）中添加一行说明：
+即使是不自动加载 Skill 目录的助手，也通常会读取项目级指引文件。你可以将 `heavenapp-app-check` 文件夹复制到仓库任意位置（例如 `docs/agents/`），然后在 `AGENTS.md`（或对应助手的规则文件）中添加一行说明：
 
 ```markdown
-- Before working on app attestation (@chillcrab/app-check, App Attest, Play Integrity, X-App-Check),
-  read docs/agents/chillcrab-app-check/SKILL.md and follow it.
+- Before working on app attestation (@heavenapp/app-check, App Attest, Play Integrity, X-App-Check),
+  read docs/agents/heavenapp-app-check/SKILL.md and follow it.
 ```
 
 ## 使用方式
@@ -74,11 +74,11 @@ skills/chillcrab-app-check/
 - “接入 Cloudflare 后请求报 `proof_invalid`，原因是什么？”
 - “我们的 Android 应用也上架了华为应用市场，应该选择哪种认证方式？”
 
-请像审查任何人工代码变更一样仔细审查助手的改动，尤其是生产环境配置：无论代码由谁编写，[生产环境检查清单](/app-check-lib/zh-cn/guide/production/#生产环境检查清单)都同样适用。
+请像审查任何人工代码变更一样仔细审查助手的改动，尤其是生产环境配置：无论代码由谁编写，[生产环境检查清单](/app-check/zh-cn/guide/production/#生产环境检查清单)都同样适用。
 
 ## 阅读 Skill 源码
 
-- [SKILL.md](https://github.com/ChillCrabLtd/app-check-lib/blob/main/skills/chillcrab-app-check/SKILL.md)
-- [references/backend.md](https://github.com/ChillCrabLtd/app-check-lib/blob/main/skills/chillcrab-app-check/references/backend.md)
-- [references/clients.md](https://github.com/ChillCrabLtd/app-check-lib/blob/main/skills/chillcrab-app-check/references/clients.md)
-- [references/troubleshooting.md](https://github.com/ChillCrabLtd/app-check-lib/blob/main/skills/chillcrab-app-check/references/troubleshooting.md)
+- [SKILL.md](https://github.com/heavenapp-net/app-check/blob/main/skills/heavenapp-app-check/SKILL.md)
+- [references/backend.md](https://github.com/heavenapp-net/app-check/blob/main/skills/heavenapp-app-check/references/backend.md)
+- [references/clients.md](https://github.com/heavenapp-net/app-check/blob/main/skills/heavenapp-app-check/references/clients.md)
+- [references/troubleshooting.md](https://github.com/heavenapp-net/app-check/blob/main/skills/heavenapp-app-check/references/troubleshooting.md)

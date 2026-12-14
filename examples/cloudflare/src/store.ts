@@ -4,7 +4,7 @@
 // Reads skip expired rows; `purge`, run by the cron trigger, deletes them.
 // Table: migrations/0001_app_check_store.sql.
 
-import type { AppCheckStore } from '@chillcrab/app-check';
+import type { AppCheckStore } from '@heavenapp/app-check';
 
 const GET = 'SELECT value FROM app_check_store WHERE key = ?1 AND (expires_at IS NULL OR expires_at > ?2)';
 const PUT = `INSERT INTO app_check_store (key, value, expires_at) VALUES (?1, ?2, ?3)

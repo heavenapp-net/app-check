@@ -5,13 +5,13 @@ description: "Format des échanges pour les routes d'échange, les réponses de 
 
 Ce qu'envoient les clients de référence, pour écrire un client dans un autre langage ou framework (Flutter, React Native, Kotlin Multiplatform…). Le travail côté appareil — générer les clés et communiquer avec App Attest ou Play Integrity — doit être réalisé en natif. Tout le reste est du simple HTTPS et JSON.
 
-Les clients de référence constituent la version exécutable de cette page : [Swift](https://github.com/ChillCrabLtd/app-check-lib/blob/main/examples/ios/AppCheckClient.swift), [Kotlin](https://github.com/ChillCrabLtd/app-check-lib/blob/main/examples/android/AppCheckClient.kt).
+Les clients de référence constituent la version exécutable de cette page : [Swift](https://github.com/heavenapp-net/app-check/blob/main/examples/ios/AppCheckClient.swift), [Kotlin](https://github.com/heavenapp-net/app-check/blob/main/examples/android/AppCheckClient.kt).
 
 ## Conventions
 
 - Chaque route d'échange est `POST <base>/<route>` avec un corps objet JSON, où `<base>` est le préfixe sur lequel votre backend les monte (ex. `https://api.example.com/app-check`).
 - Les valeurs binaires sont encodées en **base64** (standard ou URL-safe, remplissage optionnel).
-- Un succès retourne `200` avec un corps JSON. Un échec retourne un statut 4xx ou 5xx avec `{ "error": { "code": "…", "message": "…" } }` : voir les [codes d'erreur](/app-check-lib/fr/reference/errors/).
+- Un succès retourne `200` avec un corps JSON. Un échec retourne un statut 4xx ou 5xx avec `{ "error": { "code": "…", "message": "…" } }` : voir les [codes d'erreur](/app-check/fr/reference/errors/).
 - Un défi (`challenge`) est **opaque** : utilisez la chaîne exactement telle qu'elle a été reçue. Lorsqu'un élément est « signé sur le défi », cela signifie sur ses octets UTF-8.
 
 ## Réponses de jeton
@@ -140,7 +140,7 @@ app-check-proof:v1
 - **iOS :** `base64(generateAssertion(keyId, clientDataHash: SHA256(message)))`.
 - **Android :** `base64(ECDSA-SHA256(message en UTF-8))` avec la clé d'appareil (DER ou brut `r ‖ s`).
 
-La bibliothèque exporte `createProofMessage` et `proofAuthorizationDigest`, et le vecteur de test dans [`test/proof.test.ts`](https://github.com/ChillCrabLtd/app-check-lib/blob/main/test/proof.test.ts) (repris dans les commentaires des clients) vous permet de vérifier votre implémentation octet par octet.
+La bibliothèque exporte `createProofMessage` et `proofAuthorizationDigest`, et le vecteur de test dans [`test/proof.test.ts`](https://github.com/heavenapp-net/app-check/blob/main/test/proof.test.ts) (repris dans les commentaires des clients) vous permet de vérifier votre implémentation octet par octet.
 
 ## Checklist de comportement client
 

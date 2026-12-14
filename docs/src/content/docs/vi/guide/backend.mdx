@@ -7,12 +7,12 @@ import { Tabs, TabItem } from '@astrojs/starlight/components';
 
 Backend có ba nhiệm vụ: khởi tạo dịch vụ một lần, phục vụ **các route trao đổi (exchange routes)** để ứng dụng lấy token, và **kiểm tra mọi request API** trước khi handler của bạn chạy.
 
-Mọi tùy chọn cùng giá trị mặc định đều được ghi chú trong [`src/config.ts`](https://github.com/ChillCrabLtd/app-check-lib/blob/main/src/config.ts). Trang này bao quát những tùy chọn bạn cần và lý do đằng sau từng lựa chọn.
+Mọi tùy chọn cùng giá trị mặc định đều được ghi chú trong [`src/config.ts`](https://github.com/heavenapp-net/app-check/blob/main/src/config.ts). Trang này bao quát những tùy chọn bạn cần và lý do đằng sau từng lựa chọn.
 
 ## Khởi tạo dịch vụ
 
 ```ts
-import { createAppCheck } from '@chillcrab/app-check';
+import { createAppCheck } from '@heavenapp/app-check';
 
 export const appCheck = createAppCheck({
   secret: process.env.APP_CHECK_SECRET!,
@@ -58,7 +58,7 @@ secret: [process.env.APP_CHECK_SECRET_NEW!, process.env.APP_CHECK_SECRET_OLD!],
 
 ### Phần cấu hình iOS và Android
 
-Cấu hình các nền tảng mà bạn phát hành. Chi tiết và nơi lấy từng giá trị nằm ở các trang [iOS](/app-check-lib/vi/guide/ios/) và [Android](/app-check-lib/vi/guide/android/).
+Cấu hình các nền tảng mà bạn phát hành. Chi tiết và nơi lấy từng giá trị nằm ở các trang [iOS](/app-check/vi/guide/ios/) và [Android](/app-check/vi/guide/android/).
 
 | Tùy chọn | Nơi lấy giá trị |
 | --- | --- |
@@ -94,7 +94,7 @@ Khi đã cấu hình `ios` hoặc `android`, store **bắt buộc** phải cài 
 
 ```ts
 import { Redis } from 'ioredis';
-import type { AppCheckStore } from '@chillcrab/app-check';
+import type { AppCheckStore } from '@heavenapp/app-check';
 
 export class RedisStore implements AppCheckStore {
   constructor(
@@ -127,7 +127,7 @@ export class RedisStore implements AppCheckStore {
 
 ### SQL
 
-Chỉ cần một bảng với `key`, `value` và thời điểm hết hạn là đủ. [Cloudflare D1 store](https://github.com/ChillCrabLtd/app-check-lib/blob/main/examples/cloudflare/src/store.ts) là một bản cài đặt SQL hoàn chỉnh; phương thức `add` của nó là một câu lệnh upsert có điều kiện, chỉ ghi đè bản ghi cũ khi bản ghi đó đã hết hạn:
+Chỉ cần một bảng với `key`, `value` và thời điểm hết hạn là đủ. [Cloudflare D1 store](https://github.com/heavenapp-net/app-check/blob/main/examples/cloudflare/src/store.ts) là một bản cài đặt SQL hoàn chỉnh; phương thức `add` của nó là một câu lệnh upsert có điều kiện, chỉ ghi đè bản ghi cũ khi bản ghi đó đã hết hạn:
 
 ```sql
 INSERT INTO app_check_store (key, value, expires_at) VALUES (?1, ?2, ?3)
@@ -147,7 +147,7 @@ Hãy định kỳ xóa các dòng đã hết hạn (ví dụ D1 thực hiện vi
 | `ios/attest`, `ios/assert` | App Attest: đăng ký khóa, sau đó làm mới token |
 | `android/play-integrity` hoặc `android/key-attestation` | Đăng ký khóa Android (một luồng duy nhất theo cấu hình) |
 | `android/assert` | Làm mới token Android |
-| `debug` | Dành cho bản build phát triển không thể chứng thực ([debug token](/app-check-lib/vi/guide/testing/#debug-token)) |
+| `debug` | Dành cho bản build phát triển không thể chứng thực ([debug token](/app-check/vi/guide/testing/#debug-token)) |
 
 Có hai cách để phục vụ các route này:
 
@@ -201,7 +201,7 @@ Hãy kiểm tra chúng trong middleware, **trước khi** bất kỳ đoạn mã
   </TabItem>
 </Tabs>
 
-Khi kiểm tra thất bại, hàm sẽ **ném ra** một `AppCheckError` (trừ khi bạn đang ở [chế độ chỉ ghi log](/app-check-lib/vi/guide/production/#triển-khai-ở-chế-độ-chỉ-ghi-log)). Chuyển nó thành response bằng `appCheck.errorResult(error)`, trả về `{ status, headers, body }` với mã 401 cùng mã lỗi như `token_expired` hoặc `proof_invalid`. Client sẽ dựa vào mã lỗi đó để làm mới token và thử lại.
+Khi kiểm tra thất bại, hàm sẽ **ném ra** một `AppCheckError` (trừ khi bạn đang ở [chế độ chỉ ghi log](/app-check/vi/guide/production/#triển-khai-ở-chế-độ-chỉ-ghi-log)). Chuyển nó thành response bằng `appCheck.errorResult(error)`, trả về `{ status, headers, body }` với mã 401 cùng mã lỗi như `token_expired` hoặc `proof_invalid`. Client sẽ dựa vào mã lỗi đó để làm mới token và thử lại.
 
 Khi kiểm tra đạt, `result.caller` cho biết ai đang gọi API:
 
@@ -312,8 +312,8 @@ Khi đó proof bắt buộc phải được ký cho một trong các host này, 
 
 Các phiên bản đầy đủ có thể chạy ngay:
 
-- [examples/backend](https://github.com/ChillCrabLtd/app-check-lib/tree/main/examples/backend): thuần `node:http`, không dùng framework.
-- [examples/cloudflare](https://github.com/ChillCrabLtd/app-check-lib/tree/main/examples/cloudflare): Hono trên Cloudflare Workers, dùng D1 làm store, có rate limiting binding và cron dọn dữ liệu hết hạn.
+- [examples/backend](https://github.com/heavenapp-net/app-check/tree/main/examples/backend): thuần `node:http`, không dùng framework.
+- [examples/cloudflare](https://github.com/heavenapp-net/app-check/tree/main/examples/cloudflare): Hono trên Cloudflare Workers, dùng D1 làm store, có rate limiting binding và cron dọn dữ liệu hết hạn.
 
 ## Nhiều dịch vụ: token ES256
 

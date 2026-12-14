@@ -3,7 +3,7 @@ title: "Application Android"
 description: "Choisissez entre Google Play Integrity et l'attestation de clé Android, configurez votre serveur et intégrez le client de référence Kotlin."
 ---
 
-Android s'atteste selon **l'une** des deux méthodes, choisie côté serveur. Le client de référence, [`AppCheckClient.kt`](https://github.com/ChillCrabLtd/app-check-lib/blob/main/examples/android/AppCheckClient.kt) accompagné de [`PlayIntegrity.kt`](https://github.com/ChillCrabLtd/app-check-lib/blob/main/examples/android/PlayIntegrity.kt), prend en charge les deux (minSdk 24).
+Android s'atteste selon **l'une** des deux méthodes, choisie côté serveur. Le client de référence, [`AppCheckClient.kt`](https://github.com/heavenapp-net/app-check/blob/main/examples/android/AppCheckClient.kt) accompagné de [`PlayIntegrity.kt`](https://github.com/heavenapp-net/app-check/blob/main/examples/android/PlayIntegrity.kt), prend en charge les deux (minSdk 24).
 
 ## 1. Choisir un flux
 
@@ -169,7 +169,7 @@ Sur une réponse 401 dont le code d'erreur commence par `token_` ou vaut `proof_
 
 ## Émulateurs
 
-Les émulateurs ne peuvent passer aucun des deux flux. Donnez aux builds de débogage un [jeton de débogage](/app-check-lib/fr/guide/testing/#jetons-de-débogage) :
+Les émulateurs ne peuvent passer aucun des deux flux. Donnez aux builds de débogage un [jeton de débogage](/app-check/fr/guide/testing/#jetons-de-débogage) :
 
 ```kotlin
 val debugToken = if (BuildConfig.DEBUG) BuildConfig.APP_CHECK_DEBUG_TOKEN.ifEmpty { null } else null

@@ -91,7 +91,7 @@ clock += 3601 * 1000; // 此时令牌已过期
 
 ## 故障排查
 
-在开发服务器上开启 `exposeErrorDetails`，或在 `onEvent` 中记录 `event.reason`：其中的原因会精确指出哪一项校验失败。各错误码的含义与客户端处理建议请参阅[错误码参考](/app-check-lib/zh-cn/reference/errors/)页面。
+在开发服务器上开启 `exposeErrorDetails`，或在 `onEvent` 中记录 `event.reason`：其中的原因会精确指出哪一项校验失败。各错误码的含义与客户端处理建议请参阅[错误码参考](/app-check/zh-cn/reference/errors/)页面。
 
 | 现象 | 常见原因 |
 | --- | --- |

@@ -13,7 +13,7 @@ import {
   type AppCheckHttpResult,
   type RequestCheckResult,
   type VerifiedAppToken,
-} from '@chillcrab/app-check';
+} from '@heavenapp/app-check';
 
 export interface AppEnv {
   Bindings: Env;

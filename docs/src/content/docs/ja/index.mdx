@@ -1,5 +1,5 @@
 ---
-title: '@chillcrab/app-check'
+title: '@heavenapp/app-check'
 description: "すべてのAPIリクエストが、実機上で動作する正規のiOSまたはAndroidアプリからのものであることを検証します。Apple App Attest、Google Play Integrity、Androidキーアテステーションを1つの軽量なNode.jsライブラリにまとめました。"
 template: splash
 hero:
@@ -10,14 +10,14 @@ hero:
     alt: app-check
   actions:
     - text: 仕組み
-      link: /app-check-lib/ja/guide/how-it-works/
+      link: /app-check/ja/guide/how-it-works/
       icon: right-arrow
       variant: primary
     - text: はじめに
-      link: /app-check-lib/ja/guide/getting-started/
+      link: /app-check/ja/guide/getting-started/
       variant: secondary
     - text: AIエージェント向けスキル
-      link: /app-check-lib/ja/guide/ai-agents/
+      link: /app-check/ja/guide/ai-agents/
       variant: minimal
 ---
 
@@ -29,36 +29,36 @@ import FeatureCard from '../../../components/FeatureCard.astro';
     icon="apple"
     title="iOS App Attest"
     description="Secure Enclaveにより、リクエストが正規のAppleデバイス上であなたのチームによって署名されたアプリから送信されていることを証明します。"
-    href="/app-check-lib/ja/guide/ios/"
+    href="/app-check/ja/guide/ios/"
   />
   <FeatureCard
     icon="mobile-android"
     title="Play Integrityまたはキーアテステーション"
     description="Google Playがアプリとデバイスを保証するか、Google Playなしでデバイス自身のセキュアハードウェアが保証します。"
-    href="/app-check-lib/ja/guide/android/"
+    href="/app-check/ja/guide/android/"
   />
   <FeatureCard
     icon="rocket"
     title="リクエストごとの検証が低コスト"
     description="デバイスのアテステーションは1回だけです。その後は各リクエストにつきトークン検証1回と署名検証1回のみで、ストレージ参照もネットワーク通信も不要です。"
-    href="/app-check-lib/ja/guide/backend/"
+    href="/app-check/ja/guide/backend/"
   />
   <FeatureCard
     icon="padlock"
     title="コピーできないトークン"
     description="各リクエストはデバイスのハードウェア外に出ない鍵で署名されるため、デバイスから抜き出されたトークンは悪用できません。"
-    href="/app-check-lib/ja/guide/how-it-works/#ステップ3すべてのapiリクエストに署名する"
+    href="/app-check/ja/guide/how-it-works/#ステップ3すべてのapiリクエストに署名する"
   />
   <FeatureCard
     icon="puzzle"
     title="あらゆるフレームワーク・ランタイムに対応"
     description="Node.js 26またはCloudflare Workersで動作。node:http、Express、Honoなど何でも使えます。ランタイム依存パッケージはありません。"
-    href="/app-check-lib/ja/guide/backend/#交換ルートをマウントする"
+    href="/app-check/ja/guide/backend/#交換ルートをマウントする"
   />
   <FeatureCard
     icon="approve-check-circle"
     title="安全なロールアウト"
     description="まずログオンリーモードで開始し、どのアプリバージョンが通過するかを確認してから強制適用できます。すべての判定結果がログに通知されます。"
-    href="/app-check-lib/ja/guide/production/"
+    href="/app-check/ja/guide/production/"
   />
 </CardGrid>

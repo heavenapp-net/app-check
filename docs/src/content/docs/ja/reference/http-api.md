@@ -5,13 +5,13 @@ description: "他の言語やフレームワークでクライアントを実装
 
 別の言語やフレームワーク（Flutter、React Native、Kotlin Multiplatformなど）でクライアントを実装する際に参照できる、リファレンスクライアントの通信仕様です。鍵の生成やApp Attest / Play Integrityの呼び出しといったデバイス側の処理はネイティブ実装が必要ですが、それ以外はすべて通常のHTTPSとJSONです。
 
-このページの実行可能な仕様として、リファレンスクライアント（[Swift](https://github.com/ChillCrabLtd/app-check-lib/blob/main/examples/ios/AppCheckClient.swift)、[Kotlin](https://github.com/ChillCrabLtd/app-check-lib/blob/main/examples/android/AppCheckClient.kt)）も併せて参照してください。
+このページの実行可能な仕様として、リファレンスクライアント（[Swift](https://github.com/heavenapp-net/app-check/blob/main/examples/ios/AppCheckClient.swift)、[Kotlin](https://github.com/heavenapp-net/app-check/blob/main/examples/android/AppCheckClient.kt)）も併せて参照してください。
 
 ## 規約
 
 - すべての交換ルートはJSONオブジェクトをボディとする `POST <base>/<route>` です。`<base>` はバックエンドでマウントしたプレフィックスです（例：`https://api.example.com/app-check`）。
 - バイナリ値は **base64**（標準またはURL-safe、パディング省略可）でエンコードします。
-- 成功時はステータス `200` とJSONボディを返します。失敗時は4xxまたは5xxと `{ "error": { "code": "…", "message": "…" } }` を返します。詳細は[エラーコード](/app-check-lib/ja/reference/errors/)を参照してください。
+- 成功時はステータス `200` とJSONボディを返します。失敗時は4xxまたは5xxと `{ "error": { "code": "…", "message": "…" } }` を返します。詳細は[エラーコード](/app-check/ja/reference/errors/)を参照してください。
 - チャレンジは**不透明（opaque）な文字列**として扱い、受け取ったそのままを使用します。「チャレンジに対して署名する」と記載されている場合、そのUTF-8バイト列を対象とします。
 
 ## トークンレスポンス
@@ -140,7 +140,7 @@ app-check-proof:v1
 - **iOS**：`base64(generateAssertion(keyId, clientDataHash: SHA256(message)))`
 - **Android**：デバイスキーによる `base64(ECDSA-SHA256(messageのUTF-8))`（DERまたは生の `r ‖ s`）
 
-ライブラリは `createProofMessage` と `proofAuthorizationDigest` をエクスポートしており、[`test/proof.test.ts`](https://github.com/ChillCrabLtd/app-check-lib/blob/main/test/proof.test.ts) のテストベクター（クライアントのコメントにも再掲）を使って実装を1バイト単位で検証できます。
+ライブラリは `createProofMessage` と `proofAuthorizationDigest` をエクスポートしており、[`test/proof.test.ts`](https://github.com/heavenapp-net/app-check/blob/main/test/proof.test.ts) のテストベクター（クライアントのコメントにも再掲）を使って実装を1バイト単位で検証できます。
 
 ## クライアント実装チェックリスト
 

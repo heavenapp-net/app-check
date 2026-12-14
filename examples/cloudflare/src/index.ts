@@ -11,7 +11,7 @@ import {
   type AppCheckEvent,
   type IosConfig,
   type PlayIntegrityConfig,
-} from '@chillcrab/app-check';
+} from '@heavenapp/app-check';
 import { createApp } from './app';
 import { D1Store } from './store';
 

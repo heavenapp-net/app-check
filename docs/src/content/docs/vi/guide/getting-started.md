@@ -1,6 +1,6 @@
 ---
 title: "Bắt đầu nhanh"
-description: "Khởi chạy backend @chillcrab/app-check hoạt động được chỉ trong vài phút và nắm tổng quan mô hình tích hợp đầy đủ."
+description: "Khởi chạy backend @heavenapp/app-check hoạt động được chỉ trong vài phút và nắm tổng quan mô hình tích hợp đầy đủ."
 ---
 
 Trang này giúp bạn chạy một backend hoàn chỉnh chỉ trong vài phút và hình dung tổng thể quá trình tích hợp. Các trang tiếp theo sẽ đi sâu vào từng phần.
@@ -14,11 +14,11 @@ Trang này giúp bạn chạy một backend hoàn chỉnh chỉ trong vài phút
 ## Cài đặt
 
 ```bash
-npm install @chillcrab/app-check
+npm install @heavenapp/app-check
 ```
 
 ```ts
-import { MemoryStore, createAppCheck } from '@chillcrab/app-check'; // hoặc require(...)
+import { MemoryStore, createAppCheck } from '@heavenapp/app-check'; // hoặc require(...)
 ```
 
 ## Tổng quan mô hình tích hợp
@@ -42,16 +42,16 @@ flowchart TB
 
 Có bốn mảnh ghép cần thiết lập:
 
-1. **Cấu hình** dịch vụ một lần với `createAppCheck(...)`: chuỗi secret, store, cùng các mục `ios` và `android`. [Backend →](/app-check-lib/vi/guide/backend/)
+1. **Cấu hình** dịch vụ một lần với `createAppCheck(...)`: chuỗi secret, store, cùng các mục `ios` và `android`. [Backend →](/app-check/vi/guide/backend/)
 2. **Gắn các route trao đổi** dưới `/app-check/`: nơi ứng dụng lấy challenge và token. Chỉ một lệnh gọi xử lý toàn bộ các route này.
 3. **Kiểm tra mọi request API** trong middleware, trước khi handler của bạn chạy. Khi thành công, bạn nhận được `caller` đã xác minh.
-4. **Thêm client** vào ứng dụng. Repository có sẵn client tham khảo cho [iOS](/app-check-lib/vi/guide/ios/) (Swift) và [Android](/app-check-lib/vi/guide/android/) (Kotlin) để bạn sao chép vào dự án.
+4. **Thêm client** vào ứng dụng. Repository có sẵn client tham khảo cho [iOS](/app-check/vi/guide/ios/) (Swift) và [Android](/app-check/vi/guide/android/) (Kotlin) để bạn sao chép vào dự án.
 
 ## Backend tối giản
 
 ```ts
 import { createServer, type ServerResponse } from 'node:http';
-import { AppCheckError, MemoryStore, createAppCheck, type AppCheckHttpResult } from '@chillcrab/app-check';
+import { AppCheckError, MemoryStore, createAppCheck, type AppCheckHttpResult } from '@heavenapp/app-check';
 
 const appCheck = createAppCheck({
   secret: process.env.APP_CHECK_SECRET!, // ngẫu nhiên, tối thiểu 32 ký tự
@@ -111,30 +111,30 @@ function send(res: ServerResponse, result: AppCheckHttpResult): void {
 }
 ```
 
-[Ví dụ backend](https://github.com/ChillCrabLtd/app-check-lib/tree/main/examples/backend) là phiên bản sẵn sàng cho production của file này, và trang [Backend](/app-check-lib/vi/guide/backend/) trình bày cách dùng với Express, Hono và Cloudflare Workers.
+[Ví dụ backend](https://github.com/heavenapp-net/app-check/tree/main/examples/backend) là phiên bản sẵn sàng cho production của file này, và trang [Backend](/app-check/vi/guide/backend/) trình bày cách dùng với Express, Hono và Cloudflare Workers.
 
 ## Chạy backend mẫu
 
 Repository đi kèm một backend hoàn chỉnh bạn có thể chạy ngay trên máy:
 
 ```bash
-git clone https://github.com/ChillCrabLtd/app-check-lib.git
-cd app-check-lib && npm install
+git clone https://github.com/heavenapp-net/app-check.git
+cd app-check && npm install
 cp examples/backend/.env.example examples/backend/.env   # sau đó điền thông tin cấu hình
 npm run example:backend
 ```
 
-Backend này phục vụ các route trao đổi dưới `/app-check/` và một API nhỏ được bảo vệ dưới `/api/`. Hãy trỏ client iOS hoặc Android tham khảo vào đó, hoặc dùng một [debug token](/app-check-lib/vi/guide/testing/#debug-token) từ simulator.
+Backend này phục vụ các route trao đổi dưới `/app-check/` và một API nhỏ được bảo vệ dưới `/api/`. Hãy trỏ client iOS hoặc Android tham khảo vào đó, hoặc dùng một [debug token](/app-check/vi/guide/testing/#debug-token) từ simulator.
 
 ## Bước tiếp theo
 
 | Bạn muốn… | Đọc thêm |
 | --- | --- |
-| Hiểu rõ từng thành phần trước | [Cách hoạt động](/app-check-lib/vi/guide/how-it-works/) |
-| Thiết lập máy chủ bài bản (store, framework, nhiều instance) | [Backend](/app-check-lib/vi/guide/backend/) |
-| Tích hợp App Attest vào ứng dụng iOS | [Ứng dụng iOS](/app-check-lib/vi/guide/ios/) |
-| Chọn và thiết lập Play Integrity hoặc key attestation | [Ứng dụng Android](/app-check-lib/vi/guide/android/) |
-| Kiểm thử trên simulator, emulator và bản debug | [Phát triển và kiểm thử](/app-check-lib/vi/guide/testing/) |
-| Triển khai mà không làm hỏng phiên bản ứng dụng cũ | [Đưa lên production](/app-check-lib/vi/guide/production/) |
-| Viết client bằng ngôn ngữ khác (Flutter, React Native…) | [Giao thức HTTP](/app-check-lib/vi/reference/http-api/) |
-| Để AI coding agent tự thực hiện tích hợp | [Skill cho AI agent](/app-check-lib/vi/guide/ai-agents/) |
+| Hiểu rõ từng thành phần trước | [Cách hoạt động](/app-check/vi/guide/how-it-works/) |
+| Thiết lập máy chủ bài bản (store, framework, nhiều instance) | [Backend](/app-check/vi/guide/backend/) |
+| Tích hợp App Attest vào ứng dụng iOS | [Ứng dụng iOS](/app-check/vi/guide/ios/) |
+| Chọn và thiết lập Play Integrity hoặc key attestation | [Ứng dụng Android](/app-check/vi/guide/android/) |
+| Kiểm thử trên simulator, emulator và bản debug | [Phát triển và kiểm thử](/app-check/vi/guide/testing/) |
+| Triển khai mà không làm hỏng phiên bản ứng dụng cũ | [Đưa lên production](/app-check/vi/guide/production/) |
+| Viết client bằng ngôn ngữ khác (Flutter, React Native…) | [Giao thức HTTP](/app-check/vi/reference/http-api/) |
+| Để AI coding agent tự thực hiện tích hợp | [Skill cho AI agent](/app-check/vi/guide/ai-agents/) |

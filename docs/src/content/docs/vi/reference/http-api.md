@@ -5,13 +5,13 @@ description: "Định dạng truyền tải cho các route trao đổi, phản h
 
 Tài liệu này mô tả chính xác dữ liệu mà các client tham khảo gửi đi, phục vụ khi bạn cần viết client bằng ngôn ngữ hoặc framework khác (Flutter, React Native, Kotlin Multiplatform…). Phần việc trên thiết bị — tạo khóa và gọi App Attest hoặc Play Integrity — bắt buộc phải thực hiện ở tầng native. Mọi phần còn lại chỉ là HTTPS và JSON thuần túy.
 
-Các client tham khảo chính là phiên bản thực thi trực tiếp của trang này: [Swift](https://github.com/ChillCrabLtd/app-check-lib/blob/main/examples/ios/AppCheckClient.swift), [Kotlin](https://github.com/ChillCrabLtd/app-check-lib/blob/main/examples/android/AppCheckClient.kt).
+Các client tham khảo chính là phiên bản thực thi trực tiếp của trang này: [Swift](https://github.com/heavenapp-net/app-check/blob/main/examples/ios/AppCheckClient.swift), [Kotlin](https://github.com/heavenapp-net/app-check/blob/main/examples/android/AppCheckClient.kt).
 
 ## Quy ước chung
 
 - Mọi route trao đổi đều là `POST <base>/<route>` với body là một đối tượng JSON, trong đó `<base>` là đường dẫn bạn gắn trên backend (ví dụ `https://api.example.com/app-check`).
 - Dữ liệu nhị phân được mã hóa **base64** (chuẩn hoặc URL-safe, có hoặc không có padding đều được).
-- Thành công trả về `200` với body JSON. Thất bại trả về mã 4xx hoặc 5xx với `{ "error": { "code": "…", "message": "…" } }`: xem [mã lỗi](/app-check-lib/vi/reference/errors/).
+- Thành công trả về `200` với body JSON. Thất bại trả về mã 4xx hoặc 5xx với `{ "error": { "code": "…", "message": "…" } }`: xem [mã lỗi](/app-check/vi/reference/errors/).
 - Challenge là chuỗi **không cần giải mã (opaque)**: dùng nguyên chuỗi như khi nhận được. Khi tài liệu nói "ký trên challenge", nghĩa là ký trên các byte UTF-8 của nó.
 
 ## Phản hồi cấp token
@@ -140,7 +140,7 @@ app-check-proof:v1
 - **iOS:** `base64(generateAssertion(keyId, clientDataHash: SHA256(message)))`.
 - **Android:** `base64(ECDSA-SHA256(message dạng UTF-8))` bằng khóa thiết bị (DER hoặc dạng thô `r ‖ s`).
 
-Thư viện export `createProofMessage` và `proofAuthorizationDigest`, còn bộ vector kiểm thử trong [`test/proof.test.ts`](https://github.com/ChillCrabLtd/app-check-lib/blob/main/test/proof.test.ts) (cũng được lặp lại trong comment của các client) giúp bạn đối chiếu phần cài đặt của mình chính xác tới từng byte.
+Thư viện export `createProofMessage` và `proofAuthorizationDigest`, còn bộ vector kiểm thử trong [`test/proof.test.ts`](https://github.com/heavenapp-net/app-check/blob/main/test/proof.test.ts) (cũng được lặp lại trong comment của các client) giúp bạn đối chiếu phần cài đặt của mình chính xác tới từng byte.
 
 ## Danh sách kiểm tra hành vi của client
 

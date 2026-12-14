@@ -3,7 +3,7 @@ title: Android 应用
 description: "在 Google Play Integrity 与 Android 密钥认证之间做出选择，配置服务端，并集成 Kotlin 参考客户端。"
 ---
 
-Android 端采用两种认证方式中的**一种**，由服务端决定。仓库提供的参考客户端 [`AppCheckClient.kt`](https://github.com/ChillCrabLtd/app-check-lib/blob/main/examples/android/AppCheckClient.kt) 及 [`PlayIntegrity.kt`](https://github.com/ChillCrabLtd/app-check-lib/blob/main/examples/android/PlayIntegrity.kt) 同时支持这两种方式（`minSdk 24`）。
+Android 端采用两种认证方式中的**一种**，由服务端决定。仓库提供的参考客户端 [`AppCheckClient.kt`](https://github.com/heavenapp-net/app-check/blob/main/examples/android/AppCheckClient.kt) 及 [`PlayIntegrity.kt`](https://github.com/heavenapp-net/app-check/blob/main/examples/android/PlayIntegrity.kt) 同时支持这两种方式（`minSdk 24`）。
 
 ## 1. 选择认证流程
 
@@ -169,7 +169,7 @@ val client = OkHttpClient.Builder().addNetworkInterceptor { chain ->
 
 ## 模拟器
 
-模拟器无法通过以上任一流程。请为调试构建提供[调试令牌](/app-check-lib/zh-cn/guide/testing/#调试令牌)：
+模拟器无法通过以上任一流程。请为调试构建提供[调试令牌](/app-check/zh-cn/guide/testing/#调试令牌)：
 
 ```kotlin
 val debugToken = if (BuildConfig.DEBUG) BuildConfig.APP_CHECK_DEBUG_TOKEN.ifEmpty { null } else null

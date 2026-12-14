@@ -52,7 +52,7 @@ flowchart LR
 - **Apple App Attest Root CA：** App Attest用のApple最上位ルート証明書。
 - **Google Hardware Attestation Root CAs：** Androidキーアテステーション用にGoogleが公開しているルート証明書（およびPlay Integrity用のGoogle署名・暗号化鍵）。
 
-これらのルート証明書は **`@chillcrab/app-check` 内部に固定（ハードコード）**されています。バックエンドはクライアントから送られてきたルート証明書を決して信頼しません。クライアントがチェーン内にルート証明書を含めてきた場合でも、ライブラリはそれを破棄し、固定されたAppleまたはGoogleのルート証明書のみを基準に検証します。
+これらのルート証明書は **`@heavenapp/app-check` 内部に固定（ハードコード）**されています。バックエンドはクライアントから送られてきたルート証明書を決して信頼しません。クライアントがチェーン内にルート証明書を含めてきた場合でも、ライブラリはそれを破棄し、固定されたAppleまたはGoogleのルート証明書のみを基準に検証します。
 
 ```mermaid
 flowchart TB
@@ -110,4 +110,4 @@ sequenceDiagram
     Server->>Server: 8. トークンを検証し、公開鍵で署名を確認<br/>（DB照会なし、Apple/Googleへの通信なし）
 ```
 
-暗号の専門用語なしで、同じ流れをイラスト付きのストーリーで手早く確認したい場合は、[たとえ話でわかる仕組み](/app-check-lib/ja/guide/story/)をご覧ください。
+暗号の専門用語なしで、同じ流れをイラスト付きのストーリーで手早く確認したい場合は、[たとえ話でわかる仕組み](/app-check/ja/guide/story/)をご覧ください。

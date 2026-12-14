@@ -91,7 +91,7 @@ clock += 3601 * 1000; // le jeton a maintenant expiré
 
 ## Dépannage
 
-Activez `exposeErrorDetails` sur le serveur de développement, ou journalisez `event.reason` dans `onEvent` : la raison indique exactement quelle vérification a échoué. La page [Codes d'erreur](/app-check-lib/fr/reference/errors/) liste la signification de chaque code et l'action attendue du client.
+Activez `exposeErrorDetails` sur le serveur de développement, ou journalisez `event.reason` dans `onEvent` : la raison indique exactement quelle vérification a échoué. La page [Codes d'erreur](/app-check/fr/reference/errors/) liste la signification de chaque code et l'action attendue du client.
 
 | Symptôme | Cause probable |
 | --- | --- |

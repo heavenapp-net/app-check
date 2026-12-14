@@ -1,5 +1,5 @@
 ---
-title: '@chillcrab/app-check'
+title: '@heavenapp/app-check'
 description: Verify that every API request comes from your genuine iOS or Android app, running on a real device. Apple App Attest, Google Play Integrity and Android key attestation behind one small Node.js library.
 template: splash
 hero:
@@ -10,14 +10,14 @@ hero:
     alt: app-check
   actions:
     - text: How it works
-      link: /app-check-lib/guide/how-it-works/
+      link: /app-check/guide/how-it-works/
       icon: right-arrow
       variant: primary
     - text: Getting started
-      link: /app-check-lib/guide/getting-started/
+      link: /app-check/guide/getting-started/
       variant: secondary
     - text: Skill for AI agents
-      link: /app-check-lib/guide/ai-agents/
+      link: /app-check/guide/ai-agents/
       variant: minimal
 ---
 
@@ -29,36 +29,36 @@ import FeatureCard from '../../components/FeatureCard.astro';
     icon="apple"
     title="iOS App Attest"
     description="The Secure Enclave proves that requests come from your app, signed by your team, on a genuine Apple device."
-    href="/app-check-lib/guide/ios/"
+    href="/app-check/guide/ios/"
   />
   <FeatureCard
     icon="mobile-android"
     title="Play Integrity or key attestation"
     description="Google Play vouches for the app and the device, or the device's own secure hardware does, without Google Play."
-    href="/app-check-lib/guide/android/"
+    href="/app-check/guide/android/"
   />
   <FeatureCard
     icon="rocket"
     title="Cheap on every request"
     description="The device attests once. After that, each request costs one token check and one signature check, with no storage and no network call."
-    href="/app-check-lib/guide/backend/"
+    href="/app-check/guide/backend/"
   />
   <FeatureCard
     icon="padlock"
     title="Tokens that cannot be copied"
     description="Each request is signed by a key that never leaves the device's hardware, so a token taken off the device is useless."
-    href="/app-check-lib/guide/how-it-works/#step-3-every-api-request-is-signed"
+    href="/app-check/guide/how-it-works/#step-3-every-api-request-is-signed"
   />
   <FeatureCard
     icon="puzzle"
     title="Any framework, any runtime"
     description="Node.js 26 or Cloudflare Workers. node:http, Express, Hono or anything else. No runtime dependencies."
-    href="/app-check-lib/guide/backend/#mount-the-exchange-routes"
+    href="/app-check/guide/backend/#mount-the-exchange-routes"
   />
   <FeatureCard
     icon="approve-check-circle"
     title="Safe rollout"
     description="Start in log-only mode, see which app versions pass, then enforce. Every decision is reported to your logs."
-    href="/app-check-lib/guide/production/"
+    href="/app-check/guide/production/"
   />
 </CardGrid>

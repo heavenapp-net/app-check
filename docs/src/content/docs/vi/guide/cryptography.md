@@ -52,7 +52,7 @@ Làm sao backend của bạn biết mình có thể tin tưởng bên cấp phá
 - **Apple App Attest Root CA:** chứng chỉ gốc cấp cao nhất của Apple dành cho App Attest.
 - **Google Hardware Attestation Root CAs:** các chứng chỉ gốc do Google công bố dành cho Android Key Attestation (cùng các khóa ký/mã hóa của Google cho Play Integrity).
 
-Những chứng chỉ gốc này được **ghim sẵn (hardcode) bên trong `@chillcrab/app-check`**. Backend của bạn không bao giờ tin vào một chứng chỉ gốc do client gửi lên — nếu client đính kèm một chứng chỉ gốc trong chuỗi, thư viện sẽ loại bỏ nó và chỉ kiểm tra đối chiếu với các chứng chỉ gốc của Apple hoặc Google đã ghim sẵn.
+Những chứng chỉ gốc này được **ghim sẵn (hardcode) bên trong `@heavenapp/app-check`**. Backend của bạn không bao giờ tin vào một chứng chỉ gốc do client gửi lên — nếu client đính kèm một chứng chỉ gốc trong chuỗi, thư viện sẽ loại bỏ nó và chỉ kiểm tra đối chiếu với các chứng chỉ gốc của Apple hoặc Google đã ghim sẵn.
 
 ```mermaid
 flowchart TB
@@ -110,4 +110,4 @@ sequenceDiagram
     Server->>Server: 8. Xác minh token & kiểm tra chữ ký bằng Khóa công khai<br/>(không truy vấn DB, không gọi Apple/Google)
 ```
 
-Muốn xem cùng quy trình này dưới dạng một câu chuyện trực quan ngắn gọn không dùng thuật ngữ mật mã? Hãy đọc [Một câu chuyện thực tế](/app-check-lib/vi/guide/story/).
+Muốn xem cùng quy trình này dưới dạng một câu chuyện trực quan ngắn gọn không dùng thuật ngữ mật mã? Hãy đọc [Một câu chuyện thực tế](/app-check/vi/guide/story/).

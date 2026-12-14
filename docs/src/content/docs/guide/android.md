@@ -3,7 +3,7 @@ title: Android app
 description: Choose between Google Play Integrity and Android key attestation, configure your server, and integrate the Kotlin reference client.
 ---
 
-Android attests in **one** of two ways, chosen on the server. The reference client, [`AppCheckClient.kt`](https://github.com/ChillCrabLtd/app-check-lib/blob/main/examples/android/AppCheckClient.kt) with [`PlayIntegrity.kt`](https://github.com/ChillCrabLtd/app-check-lib/blob/main/examples/android/PlayIntegrity.kt), supports both (minSdk 24).
+Android attests in **one** of two ways, chosen on the server. The reference client, [`AppCheckClient.kt`](https://github.com/heavenapp-net/app-check/blob/main/examples/android/AppCheckClient.kt) with [`PlayIntegrity.kt`](https://github.com/heavenapp-net/app-check/blob/main/examples/android/PlayIntegrity.kt), supports both (minSdk 24).
 
 ## 1. Choose a flow
 
@@ -169,7 +169,7 @@ On a 401 whose error code starts with `token_`, or is `proof_invalid`, call `app
 
 ## Emulators
 
-Emulators cannot pass either flow. Give debug builds a [debug token](/app-check-lib/guide/testing/#debug-tokens):
+Emulators cannot pass either flow. Give debug builds a [debug token](/app-check/guide/testing/#debug-tokens):
 
 ```kotlin
 val debugToken = if (BuildConfig.DEBUG) BuildConfig.APP_CHECK_DEBUG_TOKEN.ifEmpty { null } else null

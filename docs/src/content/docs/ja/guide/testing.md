@@ -91,7 +91,7 @@ clock += 3601 * 1000; // これでトークンが期限切れになる
 
 ## トラブルシューティング
 
-開発サーバーで `exposeErrorDetails` を有効にするか、`onEvent` で `event.reason` をログ出力してください。どのチェックで失敗したかがそのまま出力されます。各コードの意味とクライアントの対処法は[エラーコード](/app-check-lib/ja/reference/errors/)ページを参照してください。
+開発サーバーで `exposeErrorDetails` を有効にするか、`onEvent` で `event.reason` をログ出力してください。どのチェックで失敗したかがそのまま出力されます。各コードの意味とクライアントの対処法は[エラーコード](/app-check/ja/reference/errors/)ページを参照してください。
 
 | 症状 | 主な原因 |
 | --- | --- |

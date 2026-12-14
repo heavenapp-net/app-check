@@ -91,7 +91,7 @@ clock += 3601 * 1000; // token lúc này đã hết hạn
 
 ## Khắc phục sự cố
 
-Hãy bật `exposeErrorDetails` trên máy chủ phát triển hoặc ghi log `event.reason` trong `onEvent`: trường `reason` chỉ rõ chính xác bước kiểm tra nào bị lỗi. Trang [mã lỗi](/app-check-lib/vi/reference/errors/) liệt kê ý nghĩa từng mã và hành động tương ứng của client.
+Hãy bật `exposeErrorDetails` trên máy chủ phát triển hoặc ghi log `event.reason` trong `onEvent`: trường `reason` chỉ rõ chính xác bước kiểm tra nào bị lỗi. Trang [mã lỗi](/app-check/vi/reference/errors/) liệt kê ý nghĩa từng mã và hành động tương ứng của client.
 
 | Triệu chứng | Nguyên nhân thường gặp |
 | --- | --- |

@@ -3,7 +3,7 @@ title: App de Android
 description: Elige entre Google Play Integrity y la atestación de claves de Android, configura tu servidor e integra el cliente de referencia en Kotlin.
 ---
 
-Android se atesta mediante **uno** de dos métodos, elegido en el servidor. El cliente de referencia, [`AppCheckClient.kt`](https://github.com/ChillCrabLtd/app-check-lib/blob/main/examples/android/AppCheckClient.kt) junto con [`PlayIntegrity.kt`](https://github.com/ChillCrabLtd/app-check-lib/blob/main/examples/android/PlayIntegrity.kt), admite ambos (minSdk 24).
+Android se atesta mediante **uno** de dos métodos, elegido en el servidor. El cliente de referencia, [`AppCheckClient.kt`](https://github.com/heavenapp-net/app-check/blob/main/examples/android/AppCheckClient.kt) junto con [`PlayIntegrity.kt`](https://github.com/heavenapp-net/app-check/blob/main/examples/android/PlayIntegrity.kt), admite ambos (minSdk 24).
 
 ## 1. Elegir un flujo
 
@@ -169,7 +169,7 @@ Ante un 401 cuyo código de error empiece por `token_`, o sea `proof_invalid`, l
 
 ## Emuladores
 
-Los emuladores no pueden pasar ninguno de los dos flujos. Proporciona a las compilaciones de depuración un [token de depuración](/app-check-lib/es/guide/testing/#tokens-de-depuración):
+Los emuladores no pueden pasar ninguno de los dos flujos. Proporciona a las compilaciones de depuración un [token de depuración](/app-check/es/guide/testing/#tokens-de-depuración):
 
 ```kotlin
 val debugToken = if (BuildConfig.DEBUG) BuildConfig.APP_CHECK_DEBUG_TOKEN.ifEmpty { null } else null

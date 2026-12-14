@@ -8,7 +8,7 @@
 // `check` for the API, `errorResult(error)` to answer failures.
 
 import { createServer, type IncomingMessage, type Server, type ServerResponse } from 'node:http';
-import { AppCheckError, type AppCheck, type AppCheckHttpResult, type VerifiedAppToken } from '@chillcrab/app-check';
+import { AppCheckError, type AppCheck, type AppCheckHttpResult, type VerifiedAppToken } from '@heavenapp/app-check';
 
 const EXCHANGE_PREFIX = '/app-check/';
 const MAX_EXCHANGE_BODY_BYTES = 64 * 1024;

@@ -3,7 +3,7 @@ title: "Application iOS"
 description: "Activez Apple App Attest et intégrez le client de référence Swift dans votre application iOS."
 ---
 
-Sur iOS, la bibliothèque utilise **App Attest**. Le dépôt fournit un client de référence, [`AppCheckClient.swift`](https://github.com/ChillCrabLtd/app-check-lib/blob/main/examples/ios/AppCheckClient.swift) : un seul fichier, iOS 15+, sans rien en dehors du SDK. Copiez-le dans votre application.
+Sur iOS, la bibliothèque utilise **App Attest**. Le dépôt fournit un client de référence, [`AppCheckClient.swift`](https://github.com/heavenapp-net/app-check/blob/main/examples/ios/AppCheckClient.swift) : un seul fichier, iOS 15+, sans rien en dehors du SDK. Copiez-le dans votre application.
 
 ## 1. Activer App Attest
 
@@ -78,7 +78,7 @@ flowchart TD
 
 ## Simulateur et CI
 
-Le Simulateur ne peut pas utiliser App Attest. Donnez aux builds de débogage un [jeton de débogage](/app-check-lib/fr/guide/testing/#jetons-de-débogage) :
+Le Simulateur ne peut pas utiliser App Attest. Donnez aux builds de débogage un [jeton de débogage](/app-check/fr/guide/testing/#jetons-de-débogage) :
 
 ```swift
 #if DEBUG
@@ -105,4 +105,4 @@ Les jetons issus de clés de développement sont refusés par les serveurs sans 
 
 ## Déploiement progressif
 
-Apple recommande d'introduire App Attest progressivement, car un pic important de nouvelles clés peut être limité. Commencez en [mode journalisation seule](/app-check-lib/fr/guide/production/#déployer-en-mode-journalisation-seule) : les utilisateurs obtiennent leurs clés sur quelques jours sans que rien ne soit encore bloqué.
+Apple recommande d'introduire App Attest progressivement, car un pic important de nouvelles clés peut être limité. Commencez en [mode journalisation seule](/app-check/fr/guide/production/#déployer-en-mode-journalisation-seule) : les utilisateurs obtiennent leurs clés sur quelques jours sans que rien ne soit encore bloqué.

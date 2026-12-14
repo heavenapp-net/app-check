@@ -91,7 +91,7 @@ clock += 3601 * 1000; // el token ya ha caducado
 
 ## Solución de problemas
 
-Activa `exposeErrorDetails` en el servidor de desarrollo, o registra `event.reason` en `onEvent`: el motivo indica exactamente qué comprobación falló. La página de [códigos de error](/app-check-lib/es/reference/errors/) detalla qué significa cada código y qué debe hacer el cliente.
+Activa `exposeErrorDetails` en el servidor de desarrollo, o registra `event.reason` en `onEvent`: el motivo indica exactamente qué comprobación falló. La página de [códigos de error](/app-check/es/reference/errors/) detalla qué significa cada código y qué debe hacer el cliente.
 
 | Síntoma | Causa probable |
 | --- | --- |

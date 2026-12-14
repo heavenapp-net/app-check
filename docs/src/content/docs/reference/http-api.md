@@ -5,13 +5,13 @@ description: Wire format for exchange routes, token responses, and request proof
 
 What the reference clients send, for writing a client in another language or framework (Flutter, React Native, Kotlin Multiplatform…). The device-side work, generating keys and talking to App Attest or Play Integrity, has to be done natively. Everything else is plain HTTPS and JSON.
 
-The reference clients are the executable version of this page: [Swift](https://github.com/ChillCrabLtd/app-check-lib/blob/main/examples/ios/AppCheckClient.swift), [Kotlin](https://github.com/ChillCrabLtd/app-check-lib/blob/main/examples/android/AppCheckClient.kt).
+The reference clients are the executable version of this page: [Swift](https://github.com/heavenapp-net/app-check/blob/main/examples/ios/AppCheckClient.swift), [Kotlin](https://github.com/heavenapp-net/app-check/blob/main/examples/android/AppCheckClient.kt).
 
 ## Conventions
 
 - Every exchange route is `POST <base>/<route>` with a JSON object body, where `<base>` is where your backend mounts them (e.g. `https://api.example.com/app-check`).
 - Binary values are **base64** (standard or URL-safe, padding optional).
-- Success is `200` with a JSON body. Failure is a 4xx or 5xx with `{ "error": { "code": "…", "message": "…" } }`: see [error codes](/app-check-lib/reference/errors/).
+- Success is `200` with a JSON body. Failure is a 4xx or 5xx with `{ "error": { "code": "…", "message": "…" } }`: see [error codes](/app-check/reference/errors/).
 - A challenge is **opaque**: use the string exactly as received. Where something is "signed over the challenge", that means its UTF-8 bytes.
 
 ## Token responses
@@ -140,7 +140,7 @@ app-check-proof:v1
 - **iOS:** `base64(generateAssertion(keyId, clientDataHash: SHA256(message)))`.
 - **Android:** `base64(ECDSA-SHA256(message as UTF-8))` with the device key (DER or raw `r ‖ s`).
 
-The library exports `createProofMessage` and `proofAuthorizationDigest`, and the test vector in [`test/proof.test.ts`](https://github.com/ChillCrabLtd/app-check-lib/blob/main/test/proof.test.ts) (repeated in the clients' comments) lets you check your implementation byte for byte.
+The library exports `createProofMessage` and `proofAuthorizationDigest`, and the test vector in [`test/proof.test.ts`](https://github.com/heavenapp-net/app-check/blob/main/test/proof.test.ts) (repeated in the clients' comments) lets you check your implementation byte for byte.
 
 ## Client behaviour checklist
 

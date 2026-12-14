@@ -3,7 +3,7 @@ title: "Ứng dụng iOS"
 description: "Bật Apple App Attest và tích hợp client Swift tham khảo vào ứng dụng iOS của bạn."
 ---
 
-Trên iOS, thư viện sử dụng **App Attest**. Repository cung cấp sẵn một client tham khảo là [`AppCheckClient.swift`](https://github.com/ChillCrabLtd/app-check-lib/blob/main/examples/ios/AppCheckClient.swift): chỉ một file duy nhất, hỗ trợ iOS 15+, không phụ thuộc gì ngoài SDK. Bạn chỉ cần sao chép nó vào ứng dụng.
+Trên iOS, thư viện sử dụng **App Attest**. Repository cung cấp sẵn một client tham khảo là [`AppCheckClient.swift`](https://github.com/heavenapp-net/app-check/blob/main/examples/ios/AppCheckClient.swift): chỉ một file duy nhất, hỗ trợ iOS 15+, không phụ thuộc gì ngoài SDK. Bạn chỉ cần sao chép nó vào ứng dụng.
 
 ## 1. Bật App Attest
 
@@ -78,7 +78,7 @@ flowchart TD
 
 ## Simulator và CI
 
-Simulator không thể dùng App Attest. Hãy cấp một [debug token](/app-check-lib/vi/guide/testing/#debug-token) cho các bản build debug:
+Simulator không thể dùng App Attest. Hãy cấp một [debug token](/app-check/vi/guide/testing/#debug-token) cho các bản build debug:
 
 ```swift
 #if DEBUG
@@ -105,4 +105,4 @@ Token tạo từ khóa development sẽ bị các máy chủ không bật `allow
 
 ## Triển khai dần
 
-Apple khuyến nghị đưa App Attest vào sử dụng từng bước, vì lượng khóa mới tăng đột biến có thể bị giới hạn tốc độ (throttle). Hãy bắt đầu ở [chế độ chỉ ghi log](/app-check-lib/vi/guide/production/#triển-khai-ở-chế-độ-chỉ-ghi-log): người dùng sẽ nhận khóa dần trong vài ngày mà chưa có ai bị chặn.
+Apple khuyến nghị đưa App Attest vào sử dụng từng bước, vì lượng khóa mới tăng đột biến có thể bị giới hạn tốc độ (throttle). Hãy bắt đầu ở [chế độ chỉ ghi log](/app-check/vi/guide/production/#triển-khai-ở-chế-độ-chỉ-ghi-log): người dùng sẽ nhận khóa dần trong vài ngày mà chưa có ai bị chặn.

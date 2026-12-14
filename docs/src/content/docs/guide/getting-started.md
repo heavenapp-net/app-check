@@ -1,6 +1,6 @@
 ---
 title: Getting started
-description: Get a working @chillcrab/app-check backend running in a few minutes and see the shape of a full integration.
+description: Get a working @heavenapp/app-check backend running in a few minutes and see the shape of a full integration.
 ---
 
 This page gets a working backend running in a few minutes and shows the shape of a full integration. The pages after it go through each part in detail.
@@ -14,11 +14,11 @@ This page gets a working backend running in a few minutes and shows the shape of
 ## Install
 
 ```bash
-npm install @chillcrab/app-check
+npm install @heavenapp/app-check
 ```
 
 ```ts
-import { MemoryStore, createAppCheck } from '@chillcrab/app-check'; // or require(...)
+import { MemoryStore, createAppCheck } from '@heavenapp/app-check'; // or require(...)
 ```
 
 ## The integration at a glance
@@ -42,16 +42,16 @@ flowchart TB
 
 There are four pieces to put in place:
 
-1. **Configure** the service once with `createAppCheck(...)`: your secret, a store, and the `ios` and `android` sections. [Backend →](/app-check-lib/guide/backend/)
+1. **Configure** the service once with `createAppCheck(...)`: your secret, a store, and the `ios` and `android` sections. [Backend →](/app-check/guide/backend/)
 2. **Mount the exchange routes** under `/app-check/`: the app gets challenges and tokens there. One call handles all of them.
 3. **Check every API request** in a middleware, before your handlers run. On success you get the verified `caller`.
-4. **Add the client** to your apps. The repository has reference clients for [iOS](/app-check-lib/guide/ios/) (Swift) and [Android](/app-check-lib/guide/android/) (Kotlin) to copy into the app.
+4. **Add the client** to your apps. The repository has reference clients for [iOS](/app-check/guide/ios/) (Swift) and [Android](/app-check/guide/android/) (Kotlin) to copy into the app.
 
 ## Minimal backend
 
 ```ts
 import { createServer, type ServerResponse } from 'node:http';
-import { AppCheckError, MemoryStore, createAppCheck, type AppCheckHttpResult } from '@chillcrab/app-check';
+import { AppCheckError, MemoryStore, createAppCheck, type AppCheckHttpResult } from '@heavenapp/app-check';
 
 const appCheck = createAppCheck({
   secret: process.env.APP_CHECK_SECRET!, // random, at least 32 characters
@@ -111,30 +111,30 @@ function send(res: ServerResponse, result: AppCheckHttpResult): void {
 }
 ```
 
-The [backend example](https://github.com/ChillCrabLtd/app-check-lib/tree/main/examples/backend) is the production-shaped version of this file, and the [Backend](/app-check-lib/guide/backend/) page shows Express, Hono and Cloudflare Workers.
+The [backend example](https://github.com/heavenapp-net/app-check/tree/main/examples/backend) is the production-shaped version of this file, and the [Backend](/app-check/guide/backend/) page shows Express, Hono and Cloudflare Workers.
 
 ## Run the example backend
 
 The repository includes a complete backend you can run locally:
 
 ```bash
-git clone https://github.com/ChillCrabLtd/app-check-lib.git
-cd app-check-lib && npm install
+git clone https://github.com/heavenapp-net/app-check.git
+cd app-check && npm install
 cp examples/backend/.env.example examples/backend/.env   # then fill it in
 npm run example:backend
 ```
 
-It serves the exchange routes under `/app-check/` and a small protected API under `/api/`. Point the reference iOS or Android client at it, or use a [debug token](/app-check-lib/guide/testing/#debug-tokens) from a simulator.
+It serves the exchange routes under `/app-check/` and a small protected API under `/api/`. Point the reference iOS or Android client at it, or use a [debug token](/app-check/guide/testing/#debug-tokens) from a simulator.
 
 ## Next steps
 
 | You want to… | Read |
 | --- | --- |
-| Understand the moving parts first | [How it works](/app-check-lib/guide/how-it-works/) |
-| Set up the server properly (store, frameworks, multiple instances) | [Backend](/app-check-lib/guide/backend/) |
-| Add App Attest to the iOS app | [iOS app](/app-check-lib/guide/ios/) |
-| Choose and set up Play Integrity or key attestation | [Android app](/app-check-lib/guide/android/) |
-| Test on simulators, emulators and debug builds | [Development and testing](/app-check-lib/guide/testing/) |
-| Roll out without breaking old app versions | [Going to production](/app-check-lib/guide/production/) |
-| Write a client in another language (Flutter, React Native…) | [HTTP protocol](/app-check-lib/reference/http-api/) |
-| Let an AI coding agent do the integration | [Skill for AI agents](/app-check-lib/guide/ai-agents/) |
+| Understand the moving parts first | [How it works](/app-check/guide/how-it-works/) |
+| Set up the server properly (store, frameworks, multiple instances) | [Backend](/app-check/guide/backend/) |
+| Add App Attest to the iOS app | [iOS app](/app-check/guide/ios/) |
+| Choose and set up Play Integrity or key attestation | [Android app](/app-check/guide/android/) |
+| Test on simulators, emulators and debug builds | [Development and testing](/app-check/guide/testing/) |
+| Roll out without breaking old app versions | [Going to production](/app-check/guide/production/) |
+| Write a client in another language (Flutter, React Native…) | [HTTP protocol](/app-check/reference/http-api/) |
+| Let an AI coding agent do the integration | [Skill for AI agents](/app-check/guide/ai-agents/) |

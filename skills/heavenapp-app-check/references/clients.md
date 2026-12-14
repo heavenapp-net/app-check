@@ -4,7 +4,7 @@ The reference clients implement the whole protocol: challenges, attestation, ref
 
 ## iOS (Swift)
 
-1. Copy `node_modules/@chillcrab/app-check/examples/ios/AppCheckClient.swift` into the app target. It needs iOS 15+ and nothing outside the SDK.
+1. Copy `node_modules/@heavenapp/app-check/examples/ios/AppCheckClient.swift` into the app target. It needs iOS 15+ and nothing outside the SDK.
 2. Add the **App Attest** capability to the target (and to the App ID in the Apple Developer portal).
 3. Create one client and sign each request after setting its body and `Authorization` header:
 

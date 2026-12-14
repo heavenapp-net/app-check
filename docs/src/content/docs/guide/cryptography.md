@@ -52,7 +52,7 @@ How does your backend know it can trust the issuer that signed the certificate? 
 - **Apple App Attest Root CA:** Apple's top-level root certificate for App Attest.
 - **Google Hardware Attestation Root CAs:** Google's published root certificates for Android Key Attestation (and Google's signing/encryption keys for Play Integrity).
 
-These root certificates are **pinned (hardcoded) inside `@chillcrab/app-check`**. Your backend never trusts a root certificate sent by the client—if a client includes a root in its chain, the library discards it and checks only against the pinned Apple or Google roots.
+These root certificates are **pinned (hardcoded) inside `@heavenapp/app-check`**. Your backend never trusts a root certificate sent by the client—if a client includes a root in its chain, the library discards it and checks only against the pinned Apple or Google roots.
 
 ```mermaid
 flowchart TB
@@ -110,4 +110,4 @@ sequenceDiagram
     Server->>Server: 8. Verify token & check signature with Public Key<br/>(no DB lookup, no call to Apple/Google)
 ```
 
-Want to see the same process as a quick visual story without the cryptographic terms? Read [A real-world story](/app-check-lib/guide/story/).
+Want to see the same process as a quick visual story without the cryptographic terms? Read [A real-world story](/app-check/guide/story/).

@@ -1,5 +1,5 @@
 ---
-title: '@chillcrab/app-check'
+title: '@heavenapp/app-check'
 description: "Xác minh mọi request API đều đến từ ứng dụng iOS hoặc Android chính chủ của bạn, đang chạy trên thiết bị thật. Apple App Attest, Google Play Integrity và Android key attestation gói gọn trong một thư viện Node.js nhỏ gọn."
 template: splash
 hero:
@@ -10,14 +10,14 @@ hero:
     alt: app-check
   actions:
     - text: "Cách hoạt động"
-      link: /app-check-lib/vi/guide/how-it-works/
+      link: /app-check/vi/guide/how-it-works/
       icon: right-arrow
       variant: primary
     - text: "Bắt đầu nhanh"
-      link: /app-check-lib/vi/guide/getting-started/
+      link: /app-check/vi/guide/getting-started/
       variant: secondary
     - text: "Skill cho AI agent"
-      link: /app-check-lib/vi/guide/ai-agents/
+      link: /app-check/vi/guide/ai-agents/
       variant: minimal
 ---
 
@@ -29,36 +29,36 @@ import FeatureCard from '../../../components/FeatureCard.astro';
     icon="apple"
     title="iOS App Attest"
     description="Secure Enclave chứng minh các request đến từ ứng dụng của bạn, được ký bởi team của bạn, trên một thiết bị Apple chính hãng."
-    href="/app-check-lib/vi/guide/ios/"
+    href="/app-check/vi/guide/ios/"
   />
   <FeatureCard
     icon="mobile-android"
     title="Play Integrity hoặc key attestation"
     description="Google Play đứng ra bảo chứng cho ứng dụng và thiết bị, hoặc chính phần cứng bảo mật của thiết bị thực hiện điều đó mà không cần Google Play."
-    href="/app-check-lib/vi/guide/android/"
+    href="/app-check/vi/guide/android/"
   />
   <FeatureCard
     icon="rocket"
     title="Nhẹ nhàng trên từng request"
     description="Thiết bị chỉ cần chứng thực một lần. Sau đó, mỗi request chỉ tốn một lần kiểm tra token và một lần kiểm tra chữ ký, không cần truy vấn lưu trữ hay gọi mạng."
-    href="/app-check-lib/vi/guide/backend/"
+    href="/app-check/vi/guide/backend/"
   />
   <FeatureCard
     icon="padlock"
     title="Token không thể sao chép"
     description="Mỗi request được ký bằng một khóa không bao giờ rời khỏi phần cứng thiết bị, nên token bị đánh cắp khỏi thiết bị sẽ hoàn toàn vô dụng."
-    href="/app-check-lib/vi/guide/how-it-works/#bước-3-mọi-request-api-đều-được-ký"
+    href="/app-check/vi/guide/how-it-works/#bước-3-mọi-request-api-đều-được-ký"
   />
   <FeatureCard
     icon="puzzle"
     title="Mọi framework, mọi runtime"
     description="Node.js 26 hoặc Cloudflare Workers. node:http, Express, Hono hay bất kỳ framework nào khác. Không có dependency lúc runtime."
-    href="/app-check-lib/vi/guide/backend/#gắn-các-route-trao-đổi"
+    href="/app-check/vi/guide/backend/#gắn-các-route-trao-đổi"
   />
   <FeatureCard
     icon="approve-check-circle"
     title="Triển khai an toàn"
     description="Bắt đầu ở chế độ chỉ ghi log, theo dõi các phiên bản ứng dụng vượt qua kiểm tra rồi mới bật chặn thực sự. Mọi quyết định đều được báo về log của bạn."
-    href="/app-check-lib/vi/guide/production/"
+    href="/app-check/vi/guide/production/"
   />
 </CardGrid>

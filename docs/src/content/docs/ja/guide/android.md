@@ -3,7 +3,7 @@ title: Androidアプリ
 description: "Google Play IntegrityとAndroidキーアテステーションの選び方、サーバー設定、Kotlinリファレンスクライアントの組み込み方法を解説します。"
 ---
 
-Androidでは、サーバー側で選択した2つの方式のうち**どちらか一方**でアテステーションを行います。リファレンスクライアントである [`AppCheckClient.kt`](https://github.com/ChillCrabLtd/app-check-lib/blob/main/examples/android/AppCheckClient.kt) と [`PlayIntegrity.kt`](https://github.com/ChillCrabLtd/app-check-lib/blob/main/examples/android/PlayIntegrity.kt) は両方に対応しています（`minSdk 24`）。
+Androidでは、サーバー側で選択した2つの方式のうち**どちらか一方**でアテステーションを行います。リファレンスクライアントである [`AppCheckClient.kt`](https://github.com/heavenapp-net/app-check/blob/main/examples/android/AppCheckClient.kt) と [`PlayIntegrity.kt`](https://github.com/heavenapp-net/app-check/blob/main/examples/android/PlayIntegrity.kt) は両方に対応しています（`minSdk 24`）。
 
 ## 1. フローを選ぶ
 
@@ -169,7 +169,7 @@ val client = OkHttpClient.Builder().addNetworkInterceptor { chain ->
 
 ## エミュレータ
 
-エミュレータはどちらのフローも通過できません。デバッグビルドには[デバッグトークン](/app-check-lib/ja/guide/testing/#デバッグトークン)を渡してください。
+エミュレータはどちらのフローも通過できません。デバッグビルドには[デバッグトークン](/app-check/ja/guide/testing/#デバッグトークン)を渡してください。
 
 ```kotlin
 val debugToken = if (BuildConfig.DEBUG) BuildConfig.APP_CHECK_DEBUG_TOKEN.ifEmpty { null } else null

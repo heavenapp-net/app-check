@@ -1,6 +1,6 @@
 ---
 title: はじめに
-description: "@chillcrab/app-checkを使った動作するバックエンドを数分で立ち上げ、統合の全体像を把握します。"
+description: "@heavenapp/app-checkを使った動作するバックエンドを数分で立ち上げ、統合の全体像を把握します。"
 ---
 
 このページでは、動作するバックエンドを数分で立ち上げ、統合の全体像を確認します。各パートの詳細は以降のページで解説します。
@@ -14,11 +14,11 @@ description: "@chillcrab/app-checkを使った動作するバックエンドを�
 ## インストール
 
 ```bash
-npm install @chillcrab/app-check
+npm install @heavenapp/app-check
 ```
 
 ```ts
-import { MemoryStore, createAppCheck } from '@chillcrab/app-check'; // または require(...)
+import { MemoryStore, createAppCheck } from '@heavenapp/app-check'; // または require(...)
 ```
 
 ## 統合の全体像
@@ -42,16 +42,16 @@ flowchart TB
 
 実装する要素は次の4つです。
 
-1. `createAppCheck(...)` でサービスを1回**設定**する（シークレット、ストア、`ios` と `android` の設定）。[バックエンド →](/app-check-lib/ja/guide/backend/)
+1. `createAppCheck(...)` でサービスを1回**設定**する（シークレット、ストア、`ios` と `android` の設定）。[バックエンド →](/app-check/ja/guide/backend/)
 2. `/app-check/` 配下に**交換ルートをマウント**する（アプリがここでチャレンジとトークンを取得します。1回の呼び出しですべてのルートを処理できます）。
 3. ハンドラー実行前のミドルウェアで**すべてのAPIリクエストを検証**する。成功すると検証済みの `caller` が得られます。
-4. アプリに**クライアントを組み込む**。リポジトリにはアプリへコピーして使える [iOS](/app-check-lib/ja/guide/ios/)（Swift）および [Android](/app-check-lib/ja/guide/android/)（Kotlin）のリファレンスクライアントが含まれています。
+4. アプリに**クライアントを組み込む**。リポジトリにはアプリへコピーして使える [iOS](/app-check/ja/guide/ios/)（Swift）および [Android](/app-check/ja/guide/android/)（Kotlin）のリファレンスクライアントが含まれています。
 
 ## 最小構成のバックエンド
 
 ```ts
 import { createServer, type ServerResponse } from 'node:http';
-import { AppCheckError, MemoryStore, createAppCheck, type AppCheckHttpResult } from '@chillcrab/app-check';
+import { AppCheckError, MemoryStore, createAppCheck, type AppCheckHttpResult } from '@heavenapp/app-check';
 
 const appCheck = createAppCheck({
   secret: process.env.APP_CHECK_SECRET!, // ランダムな32文字以上
@@ -111,30 +111,30 @@ function send(res: ServerResponse, result: AppCheckHttpResult): void {
 }
 ```
 
-[バックエンド実装例](https://github.com/ChillCrabLtd/app-check-lib/tree/main/examples/backend)には、このファイルを本番想定の形に整えたバージョンがあります。Express、Hono、Cloudflare Workersでの例は[バックエンド](/app-check-lib/ja/guide/backend/)ページを参照してください。
+[バックエンド実装例](https://github.com/heavenapp-net/app-check/tree/main/examples/backend)には、このファイルを本番想定の形に整えたバージョンがあります。Express、Hono、Cloudflare Workersでの例は[バックエンド](/app-check/ja/guide/backend/)ページを参照してください。
 
 ## サンプルバックエンドを実行する
 
 リポジトリにはローカルですぐに動かせる完全なバックエンドが含まれています。
 
 ```bash
-git clone https://github.com/ChillCrabLtd/app-check-lib.git
-cd app-check-lib && npm install
+git clone https://github.com/heavenapp-net/app-check.git
+cd app-check && npm install
 cp examples/backend/.env.example examples/backend/.env   # 内容を入力してください
 npm run example:backend
 ```
 
-`/app-check/` 配下で交換ルートを、`/api/` 配下で保護された小さなAPIを提供します。iOSまたはAndroidのリファレンスクライアントの接続先に向けるか、シミュレータから[デバッグトークン](/app-check-lib/ja/guide/testing/#デバッグトークン)を使って試せます。
+`/app-check/` 配下で交換ルートを、`/api/` 配下で保護された小さなAPIを提供します。iOSまたはAndroidのリファレンスクライアントの接続先に向けるか、シミュレータから[デバッグトークン](/app-check/ja/guide/testing/#デバッグトークン)を使って試せます。
 
 ## 次のステップ
 
 | やりたいこと | 読むべきページ |
 | --- | --- |
-| まず全体の仕組みを理解したい | [仕組み](/app-check-lib/ja/guide/how-it-works/) |
-| サーバーを本格的に構築したい（ストア、フレームワーク、複数インスタンス） | [バックエンド](/app-check-lib/ja/guide/backend/) |
-| iOSアプリにApp Attestを導入したい | [iOSアプリ](/app-check-lib/ja/guide/ios/) |
-| Play Integrityとキーアテステーションを選び、設定したい | [Androidアプリ](/app-check-lib/ja/guide/android/) |
-| シミュレータ・エミュレータ・デバッグビルドでテストしたい | [開発とテスト](/app-check-lib/ja/guide/testing/) |
-| 古いアプリバージョンを壊さずに段階展開したい | [本番運用に向けて](/app-check-lib/ja/guide/production/) |
-| 別の言語（Flutter、React Nativeなど）でクライアントを書きたい | [HTTPプロトコル](/app-check-lib/ja/reference/http-api/) |
-| AIコーディングエージェントに統合を任せたい | [AIエージェント向けスキル](/app-check-lib/ja/guide/ai-agents/) |
+| まず全体の仕組みを理解したい | [仕組み](/app-check/ja/guide/how-it-works/) |
+| サーバーを本格的に構築したい（ストア、フレームワーク、複数インスタンス） | [バックエンド](/app-check/ja/guide/backend/) |
+| iOSアプリにApp Attestを導入したい | [iOSアプリ](/app-check/ja/guide/ios/) |
+| Play Integrityとキーアテステーションを選び、設定したい | [Androidアプリ](/app-check/ja/guide/android/) |
+| シミュレータ・エミュレータ・デバッグビルドでテストしたい | [開発とテスト](/app-check/ja/guide/testing/) |
+| 古いアプリバージョンを壊さずに段階展開したい | [本番運用に向けて](/app-check/ja/guide/production/) |
+| 別の言語（Flutter、React Nativeなど）でクライアントを書きたい | [HTTPプロトコル](/app-check/ja/reference/http-api/) |
+| AIコーディングエージェントに統合を任せたい | [AIエージェント向けスキル](/app-check/ja/guide/ai-agents/) |

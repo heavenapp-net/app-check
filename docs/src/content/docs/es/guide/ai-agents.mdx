@@ -1,6 +1,6 @@
 ---
 title: Skill para agentes de IA
-description: Instala la skill para agentes del repositorio para que los agentes de programación con IA integren @chillcrab/app-check con precisión y sin inventar la API.
+description: Instala la skill para agentes del repositorio para que los agentes de programación con IA integren @heavenapp/app-check con precisión y sin inventar la API.
 ---
 
 import { Tabs, TabItem } from '@astrojs/starlight/components';
@@ -18,7 +18,7 @@ Cuando le pides a tu agente algo como *«protege nuestra API con atestación de 
 5. **Depure usando motivos reales, sin debilitar verificaciones:** lee `event.reason`, traduce los códigos de error a correcciones concretas y hace una prueba rápida con un token de depuración.
 
 ```text
-skills/chillcrab-app-check/
+skills/heavenapp-app-check/
 ├── SKILL.md                      flujo de trabajo y reglas
 └── references/
     ├── backend.md                configuración, almacenes (Redis, SQL), Express, Hono, Fastify, Workers
@@ -33,35 +33,35 @@ La skill vive en el repositorio de GitHub, no en el paquete de npm, para mantene
 <Tabs>
   <TabItem label="Claude Code (proyecto)">
     ```bash
-    git clone --depth 1 https://github.com/ChillCrabLtd/app-check-lib.git /tmp/app-check-lib
+    git clone --depth 1 https://github.com/heavenapp-net/app-check.git /tmp/app-check
     mkdir -p .claude/skills
-    cp -R /tmp/app-check-lib/skills/chillcrab-app-check .claude/skills/
-    rm -rf /tmp/app-check-lib
+    cp -R /tmp/app-check/skills/heavenapp-app-check .claude/skills/
+    rm -rf /tmp/app-check
     ```
   </TabItem>
   <TabItem label="Claude Code (todos los proyectos)">
     ```bash
-    git clone --depth 1 https://github.com/ChillCrabLtd/app-check-lib.git /tmp/app-check-lib
+    git clone --depth 1 https://github.com/heavenapp-net/app-check.git /tmp/app-check
     mkdir -p ~/.claude/skills
-    cp -R /tmp/app-check-lib/skills/chillcrab-app-check ~/.claude/skills/
-    rm -rf /tmp/app-check-lib
+    cp -R /tmp/app-check/skills/heavenapp-app-check ~/.claude/skills/
+    rm -rf /tmp/app-check
     ```
   </TabItem>
 </Tabs>
 
 Esto obtiene la skill desde `main`, escrita para la última versión publicada. Para coincidir con una versión anterior de la biblioteca, añade `--branch v<version>` a `git clone` (por ejemplo `--branch v1.2.0`).
 
-Haz commit de `.claude/skills/chillcrab-app-check` para que todo el equipo, y tus agentes en CI, dispongan de ella. Vuelve a descargarla después de actualizar la biblioteca.
+Haz commit de `.claude/skills/heavenapp-app-check` para que todo el equipo, y tus agentes en CI, dispongan de ella. Vuelve a descargarla después de actualizar la biblioteca.
 
-La skill lee la propia API desde el paquete instalado (`node_modules/@chillcrab/app-check/dist/index.d.mts` y `examples/`), por lo que la biblioteca debe estar instalada en el proyecto.
+La skill lee la propia API desde el paquete instalado (`node_modules/@heavenapp/app-check/dist/index.d.mts` y `examples/`), por lo que la biblioteca debe estar instalada en el proyecto.
 
 ### Otros agentes
 
-Los agentes que no cargan skills igualmente leen las instrucciones del proyecto. Copia la carpeta `chillcrab-app-check` en cualquier lugar de tu repositorio (por ejemplo `docs/agents/`) y añade una línea a tu `AGENTS.md` (o el archivo equivalente de tu agente):
+Los agentes que no cargan skills igualmente leen las instrucciones del proyecto. Copia la carpeta `heavenapp-app-check` en cualquier lugar de tu repositorio (por ejemplo `docs/agents/`) y añade una línea a tu `AGENTS.md` (o el archivo equivalente de tu agente):
 
 ```markdown
-- Before working on app attestation (@chillcrab/app-check, App Attest, Play Integrity, X-App-Check),
-  read docs/agents/chillcrab-app-check/SKILL.md and follow it.
+- Before working on app attestation (@heavenapp/app-check, App Attest, Play Integrity, X-App-Check),
+  read docs/agents/heavenapp-app-check/SKILL.md and follow it.
 ```
 
 ## Uso
@@ -74,11 +74,11 @@ Pídelo con tus propias palabras; el agente activa la skill a partir de tu petic
 - «Las solicitudes fallan con `proof_invalid` detrás de Cloudflare, ¿por qué?»
 - «Nuestra app de Android también está en Huawei AppGallery. ¿Qué atestación deberíamos usar?»
 
-Revisa los cambios del agente como cualquier otro cambio, en especial la configuración de producción: la [lista de comprobación para producción](/app-check-lib/es/guide/production/#lista-de-comprobación-para-producción) aplica sin importar quién escribió el código.
+Revisa los cambios del agente como cualquier otro cambio, en especial la configuración de producción: la [lista de comprobación para producción](/app-check/es/guide/production/#lista-de-comprobación-para-producción) aplica sin importar quién escribió el código.
 
 ## Leer la skill
 
-- [SKILL.md](https://github.com/ChillCrabLtd/app-check-lib/blob/main/skills/chillcrab-app-check/SKILL.md)
-- [references/backend.md](https://github.com/ChillCrabLtd/app-check-lib/blob/main/skills/chillcrab-app-check/references/backend.md)
-- [references/clients.md](https://github.com/ChillCrabLtd/app-check-lib/blob/main/skills/chillcrab-app-check/references/clients.md)
-- [references/troubleshooting.md](https://github.com/ChillCrabLtd/app-check-lib/blob/main/skills/chillcrab-app-check/references/troubleshooting.md)
+- [SKILL.md](https://github.com/heavenapp-net/app-check/blob/main/skills/heavenapp-app-check/SKILL.md)
+- [references/backend.md](https://github.com/heavenapp-net/app-check/blob/main/skills/heavenapp-app-check/references/backend.md)
+- [references/clients.md](https://github.com/heavenapp-net/app-check/blob/main/skills/heavenapp-app-check/references/clients.md)
+- [references/troubleshooting.md](https://github.com/heavenapp-net/app-check/blob/main/skills/heavenapp-app-check/references/troubleshooting.md)

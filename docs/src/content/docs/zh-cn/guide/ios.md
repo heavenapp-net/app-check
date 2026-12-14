@@ -3,7 +3,7 @@ title: iOS 应用
 description: "启用 Apple App Attest，并将 Swift 参考客户端集成到你的 iOS 应用中。"
 ---
 
-在 iOS 平台上，本库使用 **App Attest**。仓库内置了一份参考客户端 [`AppCheckClient.swift`](https://github.com/ChillCrabLtd/app-check-lib/blob/main/examples/ios/AppCheckClient.swift)：单文件、支持 iOS 15+、不依赖任何第三方库，直接复制到你的应用即可。
+在 iOS 平台上，本库使用 **App Attest**。仓库内置了一份参考客户端 [`AppCheckClient.swift`](https://github.com/heavenapp-net/app-check/blob/main/examples/ios/AppCheckClient.swift)：单文件、支持 iOS 15+、不依赖任何第三方库，直接复制到你的应用即可。
 
 ## 1. 启用 App Attest
 
@@ -78,7 +78,7 @@ flowchart TD
 
 ## 模拟器与 CI
 
-iOS 模拟器不支持 App Attest。请为调试构建提供[调试令牌](/app-check-lib/zh-cn/guide/testing/#调试令牌)：
+iOS 模拟器不支持 App Attest。请为调试构建提供[调试令牌](/app-check/zh-cn/guide/testing/#调试令牌)：
 
 ```swift
 #if DEBUG
@@ -105,4 +105,4 @@ let appCheck = AppCheckClient(baseURL: baseURL, provider: provider)
 
 ## 灰度上线
 
-Apple 建议循序渐进地引入 App Attest，因为短时间内激增的新密钥认证请求可能触发 Apple 限流。建议先从[仅记录模式](/app-check-lib/zh-cn/guide/production/#以仅记录模式灰度上线)开始：让用户在几天内逐步完成密钥注册，在此期间不会拦截任何请求。
+Apple 建议循序渐进地引入 App Attest，因为短时间内激增的新密钥认证请求可能触发 Apple 限流。建议先从[仅记录模式](/app-check/zh-cn/guide/production/#以仅记录模式灰度上线)开始：让用户在几天内逐步完成密钥注册，在此期间不会拦截任何请求。

@@ -2,7 +2,7 @@
   "name": "app-check-docs",
   "private": true,
   "type": "module",
-  "description": "Documentation site of @chillcrab/app-check, published to GitHub Pages.",
+  "description": "Documentation site of @heavenapp/app-check, published to GitHub Pages.",
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",

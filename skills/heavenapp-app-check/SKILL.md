@@ -1,11 +1,11 @@
 ---
-name: chillcrab-app-check
-description: Integrate the @chillcrab/app-check library, which verifies that API requests come from a genuine iOS or Android app on a real device (Apple App Attest, Google Play Integrity, Android hardware key attestation). Use this skill whenever a project depends on or wants to add @chillcrab/app-check, or the user asks to protect a backend or API from bots, scripts, emulators, modified or repackaged apps, to add App Attest, DeviceCheck, Play Integrity or key attestation, to verify X-App-Check tokens or X-App-Check-Proof request signatures, to wire the AppCheckClient Swift or Kotlin reference clients into a mobile app, or to debug app check errors such as attestation_rejected, proof_invalid, token_expired or misconfigured — even when the library is not named.
+name: heavenapp-app-check
+description: Integrate the @heavenapp/app-check library, which verifies that API requests come from a genuine iOS or Android app on a real device (Apple App Attest, Google Play Integrity, Android hardware key attestation). Use this skill whenever a project depends on or wants to add @heavenapp/app-check, or the user asks to protect a backend or API from bots, scripts, emulators, modified or repackaged apps, to add App Attest, DeviceCheck, Play Integrity or key attestation, to verify X-App-Check tokens or X-App-Check-Proof request signatures, to wire the AppCheckClient Swift or Kotlin reference clients into a mobile app, or to debug app check errors such as attestation_rejected, proof_invalid, token_expired or misconfigured — even when the library is not named.
 ---
 
-# Integrating @chillcrab/app-check
+# Integrating @heavenapp/app-check
 
-`@chillcrab/app-check` lets a backend accept API requests only from the genuine app on a real device. It runs on Node.js ≥ 26.14.0 and Cloudflare Workers, with no runtime dependencies.
+`@heavenapp/app-check` lets a backend accept API requests only from the genuine app on a real device. It runs on Node.js ≥ 26.14.0 and Cloudflare Workers, with no runtime dependencies.
 
 ## The model, in one paragraph
 
@@ -15,7 +15,7 @@ The app gets a **challenge** from the backend and **attests** a new device key o
 
 Read these from the installed package rather than guessing an API. They are kept in sync with the code:
 
-| What | Where (`node_modules/@chillcrab/app-check/…`) |
+| What | Where (`node_modules/@heavenapp/app-check/…`) |
 | --- | --- |
 | Every option, default and type, with docs | `dist/index.d.mts` (search `interface AppCheckConfig`, `IosConfig`, `AndroidConfig`, `PlayIntegrityConfig`, `KeyAttestationConfig`) |
 | Node backend, no framework | `examples/backend/server.ts` (configuration), `examples/backend/app.ts` (HTTP layer) |
@@ -23,7 +23,7 @@ Read these from the installed package rather than guessing an API. They are kept
 | iOS client (Swift, iOS 15+) | `examples/ios/AppCheckClient.swift` |
 | Android client (Kotlin, minSdk 24) | `examples/android/AppCheckClient.kt`, `examples/android/PlayIntegrity.kt` |
 
-Human-readable docs: https://chillcrabltd.github.io/app-check-lib/
+Human-readable docs: https://heavenapp-net.github.io/app-check/
 
 ## Workflow
 

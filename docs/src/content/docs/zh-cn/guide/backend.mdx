@@ -7,12 +7,12 @@ import { Tabs, TabItem } from '@astrojs/starlight/components';
 
 后端只需完成三件事：初始化一次服务实例、挂载供应用获取令牌的**交换路由**，以及在业务处理函数执行前**校验每一次 API 请求**。
 
-所有配置项及其默认值都记录在 [`src/config.ts`](https://github.com/ChillCrabLtd/app-check-lib/blob/main/src/config.ts) 中。本页重点介绍必需的配置及其背后的设计考量。
+所有配置项及其默认值都记录在 [`src/config.ts`](https://github.com/heavenapp-net/app-check/blob/main/src/config.ts) 中。本页重点介绍必需的配置及其背后的设计考量。
 
 ## 创建服务实例
 
 ```ts
-import { createAppCheck } from '@chillcrab/app-check';
+import { createAppCheck } from '@heavenapp/app-check';
 
 export const appCheck = createAppCheck({
   secret: process.env.APP_CHECK_SECRET!,
@@ -58,7 +58,7 @@ secret: [process.env.APP_CHECK_SECRET_NEW!, process.env.APP_CHECK_SECRET_OLD!],
 
 ### iOS 与 Android 配置段
 
-按你实际发布的平台进行配置。各项参数的详细说明与获取方式请见 [iOS](/app-check-lib/zh-cn/guide/ios/) 与 [Android](/app-check-lib/zh-cn/guide/android/) 页面。
+按你实际发布的平台进行配置。各项参数的详细说明与获取方式请见 [iOS](/app-check/zh-cn/guide/ios/) 与 [Android](/app-check/zh-cn/guide/android/) 页面。
 
 | 配置项 | 来源 |
 | --- | --- |
@@ -94,7 +94,7 @@ interface AppCheckStore {
 
 ```ts
 import { Redis } from 'ioredis';
-import type { AppCheckStore } from '@chillcrab/app-check';
+import type { AppCheckStore } from '@heavenapp/app-check';
 
 export class RedisStore implements AppCheckStore {
   constructor(
@@ -127,7 +127,7 @@ export class RedisStore implements AppCheckStore {
 
 ### SQL
 
-只需一张包含 `key`、`value` 和过期时间字段的表即可。[Cloudflare D1 存储示例](https://github.com/ChillCrabLtd/app-check-lib/blob/main/examples/cloudflare/src/store.ts) 是一份完整的 SQL 实现，其中 `add` 使用单条带条件 upsert，仅在旧记录已过期时覆盖：
+只需一张包含 `key`、`value` 和过期时间字段的表即可。[Cloudflare D1 存储示例](https://github.com/heavenapp-net/app-check/blob/main/examples/cloudflare/src/store.ts) 是一份完整的 SQL 实现，其中 `add` 使用单条带条件 upsert，仅在旧记录已过期时覆盖：
 
 ```sql
 INSERT INTO app_check_store (key, value, expires_at) VALUES (?1, ?2, ?3)
@@ -147,7 +147,7 @@ INSERT INTO app_check_store (key, value, expires_at) VALUES (?1, ?2, ?3)
 | `ios/attest`、`ios/assert` | App Attest：注册设备密钥，以及后续刷新令牌 |
 | `android/play-integrity` 或 `android/key-attestation` | 注册 Android 密钥（按配置启用其中一种流程） |
 | `android/assert` | 刷新 Android 令牌 |
-| `debug` | 供无法认证的开发构建使用（[调试令牌](/app-check-lib/zh-cn/guide/testing/#调试令牌)） |
+| `debug` | 供无法认证的开发构建使用（[调试令牌](/app-check/zh-cn/guide/testing/#调试令牌)） |
 
 提供两种挂载方式：
 
@@ -201,7 +201,7 @@ INSERT INTO app_check_store (key, value, expires_at) VALUES (?1, ?2, ?3)
   </TabItem>
 </Tabs>
 
-校验失败时会**抛出** `AppCheckError`（除非处于[仅记录模式](/app-check-lib/zh-cn/guide/production/#以仅记录模式灰度上线)）。调用 `appCheck.errorResult(error)` 可将其转换为标准响应 `{ status, headers, body }`，通常会返回 401 以及如 `token_expired` 或 `proof_invalid` 之类的错误码。客户端会根据错误码执行刷新并重试。
+校验失败时会**抛出** `AppCheckError`（除非处于[仅记录模式](/app-check/zh-cn/guide/production/#以仅记录模式灰度上线)）。调用 `appCheck.errorResult(error)` 可将其转换为标准响应 `{ status, headers, body }`，通常会返回 401 以及如 `token_expired` 或 `proof_invalid` 之类的错误码。客户端会根据错误码执行刷新并重试。
 
 校验通过后，`result.caller` 会告诉你当前调用方的信息：
 
@@ -312,8 +312,8 @@ proofHosts: ['api.example.com'], // 若端口不是 80 或 443，需附带端口
 
 完整可运行示例：
 
-- [examples/backend](https://github.com/ChillCrabLtd/app-check-lib/tree/main/examples/backend)：纯 `node:http`，无框架依赖。
-- [examples/cloudflare](https://github.com/ChillCrabLtd/app-check-lib/tree/main/examples/cloudflare)：运行在 Cloudflare Workers 上的 Hono，使用 D1 作为存储，并包含限流绑定与 cron 定期清理。
+- [examples/backend](https://github.com/heavenapp-net/app-check/tree/main/examples/backend)：纯 `node:http`，无框架依赖。
+- [examples/cloudflare](https://github.com/heavenapp-net/app-check/tree/main/examples/cloudflare)：运行在 Cloudflare Workers 上的 Hono，使用 D1 作为存储，并包含限流绑定与 cron 定期清理。
 
 ## 多服务架构：ES256 令牌
 

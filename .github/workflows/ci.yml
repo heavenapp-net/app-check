@@ -24,4 +24,4 @@ jobs:
       - run: npm test
       - run: npm run build
       - run: node scripts/smoke.mjs
-      - run: node -e "if (!require('@chillcrab/app-check').createAppCheck) process.exit(1)"
+      - run: node -e "if (!require('@heavenapp/app-check').createAppCheck) process.exit(1)"

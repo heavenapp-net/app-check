@@ -3,7 +3,7 @@ import { satteri } from '@astrojs/markdown-satteri';
 import starlight from '@astrojs/starlight';
 import starlightLinksValidator from 'starlight-links-validator';
 
-const repository = 'https://github.com/ChillCrabLtd/app-check-lib';
+const repository = 'https://github.com/heavenapp-net/app-check';
 
 // ```mermaid blocks become `<div class="mermaid" data-source="…">`, drawn on the client by
 // src/components/Footer.astro. Running in Sätteri's mdast phase skips Expressive Code highlighting.
@@ -37,7 +37,7 @@ const externalLinksPlugin = {
       if (
         typeof href === 'string' &&
         /^https?:\/\//.test(href) &&
-        !/^https:\/\/chillcrabltd\.github\.io(\/|$)/.test(href)
+        !/^https:\/\/heavenapp-net\.github\.io(\/|$)/.test(href)
       ) {
         ctx.setProperty(node, 'target', '_blank');
         ctx.setProperty(node, 'rel', 'noopener noreferrer');
@@ -47,9 +47,9 @@ const externalLinksPlugin = {
 };
 
 export default defineConfig({
-  // Served from https://chillcrabltd.github.io/app-check-lib/.
-  site: 'https://chillcrabltd.github.io',
-  base: '/app-check-lib',
+  // Served from https://heavenapp-net.github.io/app-check/.
+  site: 'https://heavenapp-net.github.io',
+  base: '/app-check',
   markdown: {
     processor: satteri({
       mdastPlugins: [mermaidPlugin],
@@ -58,7 +58,7 @@ export default defineConfig({
   },
   integrations: [
     starlight({
-      title: '@chillcrab/app-check',
+      title: '@heavenapp/app-check',
       description: 'Verify that API requests come from your genuine iOS and Android app on a real device.',
       defaultLocale: 'root',
       locales: {
@@ -75,7 +75,7 @@ export default defineConfig({
       favicon: '/favicon.svg',
       social: [
         { icon: 'github', label: 'GitHub', href: repository },
-        { icon: 'npm', label: 'npm', href: 'https://www.npmjs.com/package/@chillcrab/app-check' },
+        { icon: 'npm', label: 'npm', href: 'https://www.npmjs.com/package/@heavenapp/app-check' },
       ],
       lastUpdated: true,
       customCss: ['./src/styles/custom.css'],

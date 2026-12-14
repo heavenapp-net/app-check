@@ -7,12 +7,12 @@ import { Tabs, TabItem } from '@astrojs/starlight/components';
 
 バックエンドの役割は3つあります。サービスを1回作成すること、アプリがトークンを取得するための**交換ルート**を提供すること、そしてハンドラーを実行する前に**すべてのAPIリクエストを検証**することです。
 
-すべてのオプションとデフォルト値は [`src/config.ts`](https://github.com/ChillCrabLtd/app-check-lib/blob/main/src/config.ts) に記載されています。このページでは、必須の設定と設計上の判断ポイントを解説します。
+すべてのオプションとデフォルト値は [`src/config.ts`](https://github.com/heavenapp-net/app-check/blob/main/src/config.ts) に記載されています。このページでは、必須の設定と設計上の判断ポイントを解説します。
 
 ## サービスを作成する
 
 ```ts
-import { createAppCheck } from '@chillcrab/app-check';
+import { createAppCheck } from '@heavenapp/app-check';
 
 export const appCheck = createAppCheck({
   secret: process.env.APP_CHECK_SECRET!,
@@ -58,7 +58,7 @@ secret: [process.env.APP_CHECK_SECRET_NEW!, process.env.APP_CHECK_SECRET_OLD!],
 
 ### iOSとAndroidの設定セクション
 
-配信対象のプラットフォームを設定します。詳細と各値の取得方法は [iOS](/app-check-lib/ja/guide/ios/) および [Android](/app-check-lib/ja/guide/android/) のページを参照してください。
+配信対象のプラットフォームを設定します。詳細と各値の取得方法は [iOS](/app-check/ja/guide/ios/) および [Android](/app-check/ja/guide/android/) のページを参照してください。
 
 | オプション | 取得元 |
 | --- | --- |
@@ -94,7 +94,7 @@ interface AppCheckStore {
 
 ```ts
 import { Redis } from 'ioredis';
-import type { AppCheckStore } from '@chillcrab/app-check';
+import type { AppCheckStore } from '@heavenapp/app-check';
 
 export class RedisStore implements AppCheckStore {
   constructor(
@@ -127,7 +127,7 @@ export class RedisStore implements AppCheckStore {
 
 ### SQL
 
-`key`、`value`、有効期限を持つ1つのテーブルで十分です。[Cloudflare D1ストア](https://github.com/ChillCrabLtd/app-check-lib/blob/main/examples/cloudflare/src/store.ts)は完全なSQL実装の例であり、`add` は期限切れの行のみを上書きする単一の条件付きupsertになっています。
+`key`、`value`、有効期限を持つ1つのテーブルで十分です。[Cloudflare D1ストア](https://github.com/heavenapp-net/app-check/blob/main/examples/cloudflare/src/store.ts)は完全なSQL実装の例であり、`add` は期限切れの行のみを上書きする単一の条件付きupsertになっています。
 
 ```sql
 INSERT INTO app_check_store (key, value, expires_at) VALUES (?1, ?2, ?3)
@@ -147,7 +147,7 @@ INSERT INTO app_check_store (key, value, expires_at) VALUES (?1, ?2, ?3)
 | `ios/attest`, `ios/assert` | App Attest：鍵の登録とトークン更新 |
 | `android/play-integrity` または `android/key-attestation` | Android鍵の登録（設定した一方のフローのみ） |
 | `android/assert` | Androidトークンの更新 |
-| `debug` | アテステーションできない開発ビルド向け（[デバッグトークン](/app-check-lib/ja/guide/testing/#デバッグトークン)） |
+| `debug` | アテステーションできない開発ビルド向け（[デバッグトークン](/app-check/ja/guide/testing/#デバッグトークン)） |
 
 提供方法は2つあります。
 
@@ -201,7 +201,7 @@ INSERT INTO app_check_store (key, value, expires_at) VALUES (?1, ?2, ?3)
   </TabItem>
 </Tabs>
 
-検証に失敗すると（[ログオンリーモード](/app-check-lib/ja/guide/production/#ログオンリーモードでロールアウトする)でない限り）`AppCheckError` を**スロー**します。`appCheck.errorResult(error)` でレスポンス形式 `{ status, headers, body }` に変換すると、`token_expired` や `proof_invalid` などのコードを含む401レスポンスが得られます。クライアントはそのコードを見てトークンを更新・リトライします。
+検証に失敗すると（[ログオンリーモード](/app-check/ja/guide/production/#ログオンリーモードでロールアウトする)でない限り）`AppCheckError` を**スロー**します。`appCheck.errorResult(error)` でレスポンス形式 `{ status, headers, body }` に変換すると、`token_expired` や `proof_invalid` などのコードを含む401レスポンスが得られます。クライアントはそのコードを見てトークンを更新・リトライします。
 
 検証に通過すると、`result.caller` で呼び出し元を確認できます。
 
@@ -312,8 +312,8 @@ proofHosts: ['api.example.com'], // 80または443以外のポートを使う場
 
 そのまま実行できる完全な実装例：
 
-- [examples/backend](https://github.com/ChillCrabLtd/app-check-lib/tree/main/examples/backend)：フレームワークなしの素の `node:http`。
-- [examples/cloudflare](https://github.com/ChillCrabLtd/app-check-lib/tree/main/examples/cloudflare)：Cloudflare Workers上のHono。D1ストア、レート制限バインディング、cronによる期限切れ削除を含みます。
+- [examples/backend](https://github.com/heavenapp-net/app-check/tree/main/examples/backend)：フレームワークなしの素の `node:http`。
+- [examples/cloudflare](https://github.com/heavenapp-net/app-check/tree/main/examples/cloudflare)：Cloudflare Workers上のHono。D1ストア、レート制限バインディング、cronによる期限切れ削除を含みます。
 
 ## 複数サービスでの利用：ES256トークン
 

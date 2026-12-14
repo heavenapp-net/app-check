@@ -14,7 +14,7 @@
 Adapt names to the project's conventions. Keep the environment checks explicit.
 
 ```ts
-import { createAppCheck, type AppCheckConfig } from '@chillcrab/app-check';
+import { createAppCheck, type AppCheckConfig } from '@heavenapp/app-check';
 
 const env = process.env;
 const production = env.NODE_ENV === 'production';
@@ -63,7 +63,7 @@ export const appCheck = createAppCheck(config);
 
 ```ts
 import { Redis } from 'ioredis';
-import type { AppCheckStore } from '@chillcrab/app-check';
+import type { AppCheckStore } from '@heavenapp/app-check';
 
 export class RedisStore implements AppCheckStore {
   constructor(

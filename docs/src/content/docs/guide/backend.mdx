@@ -7,12 +7,12 @@ import { Tabs, TabItem } from '@astrojs/starlight/components';
 
 The backend has three jobs: create the service once, serve the **exchange routes** the app uses to get tokens, and **check every API request** before your handlers run.
 
-Every option, with its default, is documented in [`src/config.ts`](https://github.com/ChillCrabLtd/app-check-lib/blob/main/src/config.ts). This page covers the ones you need and the decisions behind them.
+Every option, with its default, is documented in [`src/config.ts`](https://github.com/heavenapp-net/app-check/blob/main/src/config.ts). This page covers the ones you need and the decisions behind them.
 
 ## Create the service
 
 ```ts
-import { createAppCheck } from '@chillcrab/app-check';
+import { createAppCheck } from '@heavenapp/app-check';
 
 export const appCheck = createAppCheck({
   secret: process.env.APP_CHECK_SECRET!,
@@ -58,7 +58,7 @@ secret: [process.env.APP_CHECK_SECRET_NEW!, process.env.APP_CHECK_SECRET_OLD!],
 
 ### iOS and Android sections
 
-Configure the platforms you ship. The details, and where each value comes from, are on the [iOS](/app-check-lib/guide/ios/) and [Android](/app-check-lib/guide/android/) pages.
+Configure the platforms you ship. The details, and where each value comes from, are on the [iOS](/app-check/guide/ios/) and [Android](/app-check/guide/android/) pages.
 
 | Option | Where it comes from |
 | --- | --- |
@@ -94,7 +94,7 @@ With `ios` or `android` configured, the store **must** implement `add` (unless y
 
 ```ts
 import { Redis } from 'ioredis';
-import type { AppCheckStore } from '@chillcrab/app-check';
+import type { AppCheckStore } from '@heavenapp/app-check';
 
 export class RedisStore implements AppCheckStore {
   constructor(
@@ -127,7 +127,7 @@ export class RedisStore implements AppCheckStore {
 
 ### SQL
 
-One table with `key`, `value` and an expiry time is enough. The [Cloudflare D1 store](https://github.com/ChillCrabLtd/app-check-lib/blob/main/examples/cloudflare/src/store.ts) is a complete SQL implementation; its `add` is a single conditional upsert that takes over a row only once it has expired:
+One table with `key`, `value` and an expiry time is enough. The [Cloudflare D1 store](https://github.com/heavenapp-net/app-check/blob/main/examples/cloudflare/src/store.ts) is a complete SQL implementation; its `add` is a single conditional upsert that takes over a row only once it has expired:
 
 ```sql
 INSERT INTO app_check_store (key, value, expires_at) VALUES (?1, ?2, ?3)
@@ -147,7 +147,7 @@ The app talks to seven routes, all `POST` with a JSON body. You do not route the
 | `ios/attest`, `ios/assert` | App Attest: register a key, then refresh tokens |
 | `android/play-integrity` or `android/key-attestation` | Register an Android key (one flow, as configured) |
 | `android/assert` | Refresh an Android token |
-| `debug` | Development builds that cannot attest ([debug tokens](/app-check-lib/guide/testing/#debug-tokens)) |
+| `debug` | Development builds that cannot attest ([debug tokens](/app-check/guide/testing/#debug-tokens)) |
 
 Two ways to serve them:
 
@@ -201,7 +201,7 @@ Check them in a middleware, **before** anything reads or parses the body.
   </TabItem>
 </Tabs>
 
-When the check fails, it **throws** an `AppCheckError` (unless you are in [log-only mode](/app-check-lib/guide/production/#roll-out-in-log-only-mode)). Turn it into a response with `appCheck.errorResult(error)`, which gives `{ status, headers, body }` with a 401 and a code such as `token_expired` or `proof_invalid`. Clients use the code to refresh and retry.
+When the check fails, it **throws** an `AppCheckError` (unless you are in [log-only mode](/app-check/guide/production/#roll-out-in-log-only-mode)). Turn it into a response with `appCheck.errorResult(error)`, which gives `{ status, headers, body }` with a 401 and a code such as `token_expired` or `proof_invalid`. Clients use the code to refresh and retry.
 
 When it passes, `result.caller` tells you who is calling:
 
@@ -312,8 +312,8 @@ The proof must then be signed for one of them, whatever `Host` says. Set it in p
 
 Complete, runnable versions:
 
-- [examples/backend](https://github.com/ChillCrabLtd/app-check-lib/tree/main/examples/backend): plain `node:http`, no framework.
-- [examples/cloudflare](https://github.com/ChillCrabLtd/app-check-lib/tree/main/examples/cloudflare): Hono on Cloudflare Workers, with D1 as the store, rate limiting bindings and a cron purge.
+- [examples/backend](https://github.com/heavenapp-net/app-check/tree/main/examples/backend): plain `node:http`, no framework.
+- [examples/cloudflare](https://github.com/heavenapp-net/app-check/tree/main/examples/cloudflare): Hono on Cloudflare Workers, with D1 as the store, rate limiting bindings and a cron purge.
 
 ## Several services: ES256 tokens
 

@@ -7,12 +7,12 @@ import { Tabs, TabItem } from '@astrojs/starlight/components';
 
 El backend tiene tres tareas: crear el servicio una vez, exponer las **rutas de intercambio** que usa la app para obtener tokens y **verificar cada solicitud a la API** antes de que se ejecuten tus controladores.
 
-Todas las opciones, junto con su valor predeterminado, están documentadas en [`src/config.ts`](https://github.com/ChillCrabLtd/app-check-lib/blob/main/src/config.ts). Esta página cubre las que necesitas y las decisiones detrás de ellas.
+Todas las opciones, junto con su valor predeterminado, están documentadas en [`src/config.ts`](https://github.com/heavenapp-net/app-check/blob/main/src/config.ts). Esta página cubre las que necesitas y las decisiones detrás de ellas.
 
 ## Crear el servicio
 
 ```ts
-import { createAppCheck } from '@chillcrab/app-check';
+import { createAppCheck } from '@heavenapp/app-check';
 
 export const appCheck = createAppCheck({
   secret: process.env.APP_CHECK_SECRET!,
@@ -58,7 +58,7 @@ secret: [process.env.APP_CHECK_SECRET_NEW!, process.env.APP_CHECK_SECRET_OLD!],
 
 ### Secciones de iOS y Android
 
-Configura las plataformas que distribuyes. Los detalles y el origen de cada valor están en las páginas de [iOS](/app-check-lib/es/guide/ios/) y [Android](/app-check-lib/es/guide/android/).
+Configura las plataformas que distribuyes. Los detalles y el origen de cada valor están en las páginas de [iOS](/app-check/es/guide/ios/) y [Android](/app-check/es/guide/android/).
 
 | Opción | De dónde proviene |
 | --- | --- |
@@ -94,7 +94,7 @@ Con `ios` o `android` configurados, el almacén **debe** implementar `add` (a me
 
 ```ts
 import { Redis } from 'ioredis';
-import type { AppCheckStore } from '@chillcrab/app-check';
+import type { AppCheckStore } from '@heavenapp/app-check';
 
 export class RedisStore implements AppCheckStore {
   constructor(
@@ -127,7 +127,7 @@ export class RedisStore implements AppCheckStore {
 
 ### SQL
 
-Basta una sola tabla con `key`, `value` y fecha de caducidad. El [almacén de Cloudflare D1](https://github.com/ChillCrabLtd/app-check-lib/blob/main/examples/cloudflare/src/store.ts) es una implementación SQL completa; su método `add` es un único upsert condicional que solo reemplaza una fila cuando ya ha caducado:
+Basta una sola tabla con `key`, `value` y fecha de caducidad. El [almacén de Cloudflare D1](https://github.com/heavenapp-net/app-check/blob/main/examples/cloudflare/src/store.ts) es una implementación SQL completa; su método `add` es un único upsert condicional que solo reemplaza una fila cuando ya ha caducado:
 
 ```sql
 INSERT INTO app_check_store (key, value, expires_at) VALUES (?1, ?2, ?3)
@@ -147,7 +147,7 @@ La app se comunica con siete rutas, todas `POST` con cuerpo JSON. No necesitas e
 | `ios/attest`, `ios/assert` | App Attest: registrar una clave y luego renovar tokens |
 | `android/play-integrity` o `android/key-attestation` | Registrar una clave de Android (un flujo, según la configuración) |
 | `android/assert` | Renovar un token de Android |
-| `debug` | Compilaciones de desarrollo que no pueden atestarse ([tokens de depuración](/app-check-lib/es/guide/testing/#tokens-de-depuración)) |
+| `debug` | Compilaciones de desarrollo que no pueden atestarse ([tokens de depuración](/app-check/es/guide/testing/#tokens-de-depuración)) |
 
 Hay dos maneras de servirlas:
 
@@ -201,7 +201,7 @@ Verifícalas en un middleware, **antes** de que nada lea o analice el cuerpo.
   </TabItem>
 </Tabs>
 
-Cuando la verificación falla, **lanza** un `AppCheckError` (salvo en [modo de solo registro](/app-check-lib/es/guide/production/#despliegue-en-modo-de-solo-registro)). Conviértelo en una respuesta con `appCheck.errorResult(error)`, que devuelve `{ status, headers, body }` con un 401 y un código como `token_expired` o `proof_invalid`. Los clientes utilizan ese código para renovar y reintentar.
+Cuando la verificación falla, **lanza** un `AppCheckError` (salvo en [modo de solo registro](/app-check/es/guide/production/#despliegue-en-modo-de-solo-registro)). Conviértelo en una respuesta con `appCheck.errorResult(error)`, que devuelve `{ status, headers, body }` con un 401 y un código como `token_expired` o `proof_invalid`. Los clientes utilizan ese código para renovar y reintentar.
 
 Cuando la verificación pasa, `result.caller` te indica quién llama:
 
@@ -312,8 +312,8 @@ La prueba deberá estar firmada para uno de ellos, sin importar lo que diga `Hos
 
 Versiones completas y ejecutables:
 
-- [examples/backend](https://github.com/ChillCrabLtd/app-check-lib/tree/main/examples/backend): `node:http` puro, sin framework.
-- [examples/cloudflare](https://github.com/ChillCrabLtd/app-check-lib/tree/main/examples/cloudflare): Hono en Cloudflare Workers, con D1 como almacén, bindings de límite de tasa y limpieza por cron.
+- [examples/backend](https://github.com/heavenapp-net/app-check/tree/main/examples/backend): `node:http` puro, sin framework.
+- [examples/cloudflare](https://github.com/heavenapp-net/app-check/tree/main/examples/cloudflare): Hono en Cloudflare Workers, con D1 como almacén, bindings de límite de tasa y limpieza por cron.
 
 ## Varios servicios: tokens ES256
 

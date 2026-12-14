@@ -3,7 +3,7 @@ title: iOSアプリ
 description: "Apple App Attestを有効化し、SwiftリファレンスクライアントをiOSアプリに組み込む手順を解説します。"
 ---
 
-iOSでは **App Attest** を使用します。リポジトリにはリファレンスクライアント [`AppCheckClient.swift`](https://github.com/ChillCrabLtd/app-check-lib/blob/main/examples/ios/AppCheckClient.swift)（1ファイル、iOS 15以降、標準SDKのみ依存）が含まれているため、そのままアプリにコピーして利用できます。
+iOSでは **App Attest** を使用します。リポジトリにはリファレンスクライアント [`AppCheckClient.swift`](https://github.com/heavenapp-net/app-check/blob/main/examples/ios/AppCheckClient.swift)（1ファイル、iOS 15以降、標準SDKのみ依存）が含まれているため、そのままアプリにコピーして利用できます。
 
 ## 1. App Attestを有効にする
 
@@ -78,7 +78,7 @@ flowchart TD
 
 ## シミュレータとCI
 
-シミュレータではApp Attestを使用できません。デバッグビルドには[デバッグトークン](/app-check-lib/ja/guide/testing/#デバッグトークン)を渡してください。
+シミュレータではApp Attestを使用できません。デバッグビルドには[デバッグトークン](/app-check/ja/guide/testing/#デバッグトークン)を渡してください。
 
 ```swift
 #if DEBUG
@@ -105,4 +105,4 @@ development環境の鍵から発行されたトークンは、同じシークレ
 
 ## ロールアウト
 
-新規鍵の大量生成が短時間に集中するとApple側でスロットルされる可能性があるため、AppleはApp Attestを段階的に導入することを推奨しています。まずは[ログオンリーモード](/app-check-lib/ja/guide/production/#ログオンリーモードでロールアウトする)で開始し、ブロックせずに数日かけてユーザーへ鍵を配布してください。
+新規鍵の大量生成が短時間に集中するとApple側でスロットルされる可能性があるため、AppleはApp Attestを段階的に導入することを推奨しています。まずは[ログオンリーモード](/app-check/ja/guide/production/#ログオンリーモードでロールアウトする)で開始し、ブロックせずに数日かけてユーザーへ鍵を配布してください。
